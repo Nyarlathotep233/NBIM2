@@ -23,7 +23,7 @@ export async function library(root:HTMLElement,backend:Backend,state:Session,act
     <header><div><div class="brand">${logo}</div>
       ${state.managed?'<a href="/projects/?backend='+backend+'">我的项目</a>':''}
       <div class="spacer"></div>
-      <a href="https://github.com/Nyarlathotep233/NBIM2-OpenSource" target="_blank" rel="noreferrer">源码 · AGPL-3.0</a>
+      <a href="https://github.com/Nyarlathotep233/NBIM2" target="_blank" rel="noreferrer">源码 · AGPL-3.0</a>
       ${state.teamLogin?`<a class="login" href="/projects/?backend=${backend}">${icon(LogIn)}团队登录</a>`:''}
     </div></header>
     <div class="directory-content">

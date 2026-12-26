@@ -27,8 +27,8 @@ NBIM2 是一套可自行部署的三维工作室、模型处理服务和 JavaScr
 本地验证环境：Windows、Python 3.13、Node.js 25、npm 11、Chrome。使用支持 WebGPU 的浏览器和显卡，或从 [WebGL 2 入口](http://127.0.0.1:7416/?backend=webgl2) 进入。以下命令从仓库根目录执行。
 
 ```sh
-git clone https://github.com/Nyarlathotep233/NBIM2-OpenSource.git
-cd NBIM2-OpenSource
+git clone https://github.com/Nyarlathotep233/NBIM2.git
+cd NBIM2
 python -m venv .venv
 ```
 
