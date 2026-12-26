@@ -1,0 +1,50 @@
+#switchInstance{margin-left:auto;color:var(--accent);padding:0 6px;min-height:25px;font-size:12px}
+#revisionHead,#revisionPanel footer{gap:8px;padding:9px 18px;background:#171c23;border-block:1px solid var(--edge);flex-wrap:wrap}
+#revisionHead>.cut{max-width:50%;color:var(--quiet)}
+#revisionHead strong{color:var(--ink)}
+#revisionHead code,#revProgress,#revPage{font-size:12px;color:var(--quiet)}
+#comparison:has(#revisionHead) #diffBase{opacity:1;appearance:none;background:none;border:0;color:var(--quiet)}
+#comparison:has(#revisionHead) #diffNext{flex:auto}
+#revisionPanel,#revisionBody{display:flex;flex-direction:column;min-height:0;flex:1}
+#revisionBody{overflow:auto;overscroll-behavior:contain}
+.revision-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;padding:16px 20px}
+.revision-overview section{border-radius:8px;background:var(--raised);padding:13px 17px;line-height:1.9;font-size:12px;color:var(--quiet);overflow-wrap:anywhere}
+.revision-overview b{color:var(--ink);display:block;margin-bottom:4px;font-size:13px}
+#revisionPanel #fileDelta{padding-inline:0;color:var(--accent);font-size:12px;min-height:22px}
+#revisionPanel .rev-tabs{border-block:1px solid var(--edge);padding:9px 18px;flex-wrap:wrap;background:var(--panel);position:sticky;top:0}
+#revisionPanel .rev-tabs b{font-size:12px;font-weight:500;padding:0 6px;background:#0b0f16a0;border-radius:4px}
+#revisionPanel .rev-tabs .search{margin:0;width:220px}
+#singleSlots{padding:5px 18px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--quiet)}
+#revisionPanel #singleSlots button{font-size:12px;color:var(--accent)}
+#revisionItems{flex:1;overflow:auto;min-height:150px}
+#revisionItems article{display:grid;align-items:start;grid-template-columns:1.2fr .9fr 1fr;gap:12px;padding:15px 20px;border-bottom:1px solid var(--edge);font-size:12px;color:var(--quiet);overflow-wrap:anywhere}
+#revisionItems article>*{min-width:0}
+#revisionItems article strong{color:var(--ink);font-size:13px;font-weight:500}
+#revisionItems code{display:block;user-select:text;color:var(--quiet);margin:3px 0;font-size:11px}
+#revisionItems .rev-impact strong{color:#f9bb7d}
+#revisionItems .rev-impact button{color:var(--accent);text-align:left;padding:0;font-size:12px;min-height:22px}
+#revisionItems select{grid-column:2/-1;width:100%}
+#revisionItems .rev-picker{background:var(--input);border-radius:6px;border:1px solid var(--edge);padding:6px 9px}
+.rev-picker summary{cursor:pointer;color:var(--ink);padding:2px}
+.rev-picker input{margin-block:8px;width:100%;min-width:0}
+.rev-picker>div{max-height:170px;overflow:auto}
+#revisionItems .rev-picker button{display:block;text-align:left;font-size:12px;width:100%;padding:7px}
+#revisionItems .rev-picker .rev-drop{color:#ffa696}
+#revError{background:#452c31;color:#ffb5ab;padding:10px 16px;font-size:12px;overflow-wrap:anywhere}
+#revisionPanel footer{border-bottom:none}
+#revisionPanel footer button{min-height:33px}
+@media(max-width:800px){
+  #revisionPanel .rev-tabs,#revisionHead,#revisionPanel footer{gap:4px;padding:6px}
+  #revisionPanel .rev-tabs button,#revisionPanel footer button{font-size:12px;gap:5px;padding:0 6px}
+  #revisionItems article{grid-template-columns:1fr 1fr;gap:5px;padding:10px}
+  #revisionItems :is(select,.rev-picker){grid-column:1/-1}
+  .revision-overview{grid-template-columns:1fr;gap:4px;padding:6px}
+  .revision-overview section{padding:6px 10px}
+}
+@media(max-width:550px){
+  #revisionPanel .rev-tabs{position:static}
+  #revisionItems{overflow:visible}
+  #revisionPanel .rev-tabs .search{width:100%}
+  #revProgress{width:100%}
+  #revisionHead code{display:none}
+}

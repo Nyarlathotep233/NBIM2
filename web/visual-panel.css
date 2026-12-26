@@ -1,0 +1,9 @@
+.visual-fields{padding:0 16px 14px;display:grid;gap:8px;font-size:12px;color:var(--quiet)}
+.visual-fields>button{margin-bottom:4px}
+.visual-fields label{display:grid;grid-template-columns:1fr minmax(60px,94px) 26px;align-items:center;gap:7px}
+.visual-fields small{white-space:nowrap;font-size:11px}
+.visual-fields input{height:30px;min-width:0;padding:0 8px;color:var(--ink);background:var(--input);border:1px solid var(--edge);border-radius:5px;font-variant-numeric:tabular-nums}
+.visual-fields input[type=color]{width:100%;padding:1px 4px;cursor:pointer}
+.visual-fields input[aria-invalid]{border-color:#f08673}
+.visual-fields output:empty{display:none}
+.visual-fields output{color:#ffb3a1;line-height:1.6}

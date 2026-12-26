@@ -1,0 +1,18 @@
+{% extends "team/base.html" %}
+{% block content %}
+<form method="post" class="sheet">
+  <h1>{{ title }}</h1>
+  {% csrf_token %}
+  {% if member %}
+    {% if error %}<p class="errorlist" role="alert">{{ error }}</p>{% endif %}
+    <p>将「{{ member.user.account }}」从「{{ member.project.company.name }} / {{ member.project.name }} · {{ member.project.pk|stringformat:"s"|slice:":8" }}」移出？该成员将不再拥有此项目的访问权限。</p>
+  {% else %}
+    {{ form.as_div }}
+    {% if password %}{{ password.as_div }}{% endif %}
+  {% endif %}
+  <div class="actions">
+    <a href="{{ listing|default:'/projects/' }}">取消</a>
+    {% if member %}<button class="danger">确认移出</button>{% else %}<button class="primary">保存</button>{% endif %}
+  </div>
+</form>
+{% endblock %}

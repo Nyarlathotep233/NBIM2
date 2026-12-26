@@ -1,0 +1,10 @@
+#lightMarkers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#nodeLampPin{position:absolute;inset:0 auto auto 0;padding:4px;line-height:0;border-radius:50%;background:#121a28e0;border:1px solid var(--accent);box-shadow:0 0 0 3px #46cdb955}
+#lightMarkers button{position:absolute;top:0;left:0;pointer-events:auto;width:26px;height:26px;padding:0;border:1px solid var(--lamp);border-radius:50%;background:#121a28db;box-shadow:0 1px 6px #0006;color:var(--lamp)}
+#lightMarkers button:hover,#lightMarkers button.selected{border-color:#bffff5;box-shadow:0 0 0 3px #46cdb955,0 3px 6px #0006}
+.lamp-opt{padding:0 16px 18px;font-size:12px}
+.lamp-opt input[type=range]{margin:0;cursor:pointer;accent-color:var(--accent)}
+.lamp-target{display:flex;gap:6px;margin:0 16px 14px}
+.lamp-target button{flex:1;font-size:12px;color:var(--ink);background:var(--raised);border:1px solid var(--edge)}
+.lamp-target button:hover,.lamp-target button.active{border-color:#427e7d;color:var(--accent);background:#214842}
+#lampIssue:not(:empty){display:block;margin-top:8px;color:#ffb49f;line-height:1.5}

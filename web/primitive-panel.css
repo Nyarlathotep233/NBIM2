@@ -1,0 +1,20 @@
+#shapeMenu #add-primitive svg:last-child{margin-left:auto;color:var(--quiet)}
+#shapeMenu #primitiveMenu{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
+#shapeMenu #primitiveBack{color:var(--quiet);min-height:30px}
+#shapeMenu #primitiveMenu b{grid-column:2/-1;padding:6px 10px}
+#shapeMenu #primitiveMenu button:not(:first-child){background:#ffffff04;min-height:48px;gap:12px;padding:0 13px}
+#shapeMenu #primitiveMenu button:not(:first-child):is(:hover,:focus-visible){background:#253b41}
+#shapeMenu #primitiveMenu button:not(:first-child) svg{width:20px;height:20px}
+@media(max-width:515px){
+  #shapeMenu #primitiveMenu{grid-template-columns:repeat(2,1fr)}
+  #shapeMenu #primitiveMenu button:not(:first-child){min-height:38px;padding-inline:8px;gap:8px}
+}
+#geometryFields .binding{padding-bottom:8px}
+#geometryFields label span{position:relative;min-width:0}
+#geometryFields label[data-edited]{color:var(--accent)}
+#geometryFields input[type=number]{padding-right:28px;font-variant-numeric:tabular-nums;appearance:textfield}
+#geometryFields input::-webkit-inner-spin-button{appearance:none}
+#geometryFields label small{position:absolute;top:0;right:10px;line-height:30px;color:var(--quiet);pointer-events:none;font-size:12px}
+#geometryFields summary{color:#c7d2de;padding:4px 0 8px;font-size:12px}
+#geometryFields output:not(:empty){display:block;color:#ffb092;font-size:12px;margin-bottom:4px}
+#material[hidden]+#channels{margin-top:0}

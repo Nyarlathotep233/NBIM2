@@ -1,0 +1,166 @@
+import { chromium } from 'playwright'
+import { strict as assert } from 'node:assert'
+import { base,size,workspace,monitor,frames,ready,out,result,publication,shot } from './browser.mjs'
+
+const browser=await chromium.launch({channel:'chrome',headless:true})
+for(const backend of process.env.BACKEND?[process.env.BACKEND]:['webgpu','webgl2']){
+  const dir=await out((process.env.RUN || 'model-catalog')+'/'+backend)
+  const ctx=await browser.newContext({viewport:size,locale:'zh-CN'})
+  ctx.setDefaultTimeout(12000)
+  const p=await ctx.newPage()
+  const {issues,network}=monitor(p)
+  const report={backend,chrome:browser.version(),passed:[],uploads:[],sizes:[],issues,network}
+  const click=async(...ids)=>{for(const id of ids)await p.click('#'+id)}
+  const tab=page=>page.click('[data-page=resources]')
+  const request=(method,tail)=>p.waitForResponse(r=>r.request().method()===method && r.url().endsWith(tail))
+  const confirm=async(method,tail,status)=>{
+    const response=request(method,tail)
+    await p.locator('#sceneAction .primary').click()
+    const res=await response
+    assert.equal(res.status(),status,await res.text())
+    if(status<400)await p.locator('#sceneAction').waitFor({state:'hidden'})
+    else await p.locator('#sceneAction output').waitFor()
+    return res
+  }
+  const stage=async name=>{
+    await click('newPhase')
+    await p.fill('#phaseName',name)
+    const {id}=await (await confirm('POST','/phases',201)).json()
+    assert.equal(await p.innerText('#phaseHeading'),name)
+    return id
+  }
+  const upload=async(button,file)=>{
+    const chooser=p.waitForEvent('filechooser')
+    const job=publication(p)
+    await click(button)
+    const done=p.waitForResponse(r=>r.url().endsWith('?index=catalog'),{timeout:360000})
+    await (await chooser).setFiles('.lab/samples/'+file+'.ifc')
+    const [outcome,refresh]=await Promise.all([job,done])
+    report.uploads.push(outcome.states)
+    assert.equal(outcome.state,'published')
+    const data=await refresh.json()
+    const entry=data.models.find(m=>m.version===outcome.version)
+    assert(entry)
+    await p.locator('[data-asset="'+entry.asset+'"] option[value="'+entry.version+'"]').waitFor({state:'attached'})
+    return entry
+  }
+  try{
+    await workspace(p,'empty',backend)
+    await click('library')
+    await ready(p,'library')
+    const library=p.url()
+    await tab(p)
+    const parent=await stage('初步设计')
+    const child=await stage('建筑 · 会审')
+    const first=await upload('addModel','DigitalHub1')
+    assert.equal(first.phase,child)
+    const second=await upload('upload-'+first.asset,'DigitalHub2')
+    assert.equal(second.phase,child)
+    assert.equal(second.asset,first.asset)
+    assert.notEqual(second.version,first.version)
+    const row=p.locator('[data-asset="'+first.asset+'"]')
+    const version=row.locator('select')
+    assert.equal(await version.inputValue(),second.version)
+    await p.fill('#sceneSearch',first.version)
+    assert.equal(await version.inputValue(),first.version)
+    await p.fill('#sceneSearch','')
+    await version.selectOption(first.version)
+    const popup=ctx.waitForEvent('page')
+    const objects=ctx.waitForEvent('response',r=>r.url().endsWith(first.version+'/objects.json'))
+    await row.locator('a').click()
+    const view=await popup
+    const watch=monitor(view)
+    await view.locator('footer:visible,#fault:visible').waitFor()
+    assert(!await view.isVisible('#fault'),await view.locator('#fault').innerText())
+    assert.equal((await objects).status(),200)
+    assert(!watch.network.some(([method])=>method!=='GET'))
+    assert(!watch.issues.some(s=>!s.includes('powerPreference')))
+    await shot(view,dir,'v1')
+    await view.close()
+    report.passed.push('创建两级阶段，在子阶段异步上传两版 DigitalHub；版本 ID 筛选和只读预览按 v1 加载')
+    const name='DigitalHub · 建筑专业 <b>二次复核</b>　立面与外墙的长名称核对'
+    const edit='edit-'+first.asset, model='/models/'+first.asset
+    await click(edit)
+    await p.fill('#assetName',name)
+    await p.selectOption('#modelPhase',parent)
+    await shot(p,dir,'details')
+    await confirm('PUT',model,204)
+    assert.equal(await row.count(),0)
+    await p.click('[data-phase="'+parent+'"]')
+    assert.equal(await row.locator('strong').textContent(),name)
+    assert.equal(await row.locator('b').count(),0)
+    assert.equal(await row.locator('option').count(),2)
+    await click('removePhase')
+    await confirm('DELETE','/phases/'+parent,409)
+    assert.match(await p.innerText('#sceneAction output'),/子阶段或模型/)
+    await click('cancelAction','renamePhase')
+    await p.fill('#phaseName','建筑 · 会审')
+    await confirm('PUT','/phases/'+parent,409)
+    assert.equal(await p.inputValue('#phaseName'),'建筑 · 会审')
+    await p.fill('#phaseName','设计审阅')
+    await confirm('PUT','/phases/'+parent,200)
+    await p.click('[data-phase="'+child+'"]')
+    await click('removePhase')
+    await confirm('DELETE','/phases/'+child,200)
+    assert.equal(await p.innerText('#phaseHeading'),'设计审阅')
+    for(const width of [1440,760,541,390,320]){
+      await p.setViewportSize({width,height:820})
+      await frames(p)
+      const dimensions=await row.evaluate(el=>{
+        const dir=document.querySelector('.directory')
+        const header=el.querySelector('strong').getBoundingClientRect()
+        const combo=el.querySelector('select').getBoundingClientRect()
+        const controls=el.querySelector('.row-actions').getBoundingClientRect()
+        return {overflow:dir.scrollWidth-dir.clientWidth,width:header.width,
+          gap:Math.max(combo.x-header.right,combo.y-header.bottom),right:el.getBoundingClientRect().right-controls.right}
+      })
+      report.sizes.push({width,...dimensions})
+      await shot(p,dir,'width-'+width)
+      assert(dimensions.overflow===0 && dimensions.width>100 && dimensions.gap>=0 && dimensions.right>0,JSON.stringify(dimensions))
+    }
+    await p.setViewportSize(size)
+    report.passed.push('跨阶段移动整个模型、重命名、避免误删含模型的层级、冲突保留输入、空子阶段移除、320–1440 px 实页')
+    await version.selectOption(first.version)
+    await row.locator('.source-model').click()
+    await ready(p)
+    const saving=request('POST','/scenes')
+    await click('save')
+    const record=await (await saving).json()
+    assert.equal(record.document.instances[0].version,first.version)
+    const url=p.url()
+    await p.goto(library)
+    await ready(p,'library')
+    await tab(p)
+    await click(edit,'archiveModel')
+    await confirm('DELETE',model,204)
+    assert.equal(await row.count(),0)
+    await p.goto(url)
+    await ready(p)
+    assert.match(await p.innerText('#count'),/1 个实例/)
+    await click('assets')
+    assert.equal(await p.locator('#assetList .asset').count(),0)
+    await shot(p,dir,'pinned')
+    await p.goto(library)
+    await ready(p,'library')
+    await tab(p)
+    await p.click('[data-phase=archive]')
+    await click('restore-'+first.asset)
+    await confirm('POST',model+'/restore',204)
+    await p.click('[data-phase=all]')
+    assert.equal(await row.locator('option').count(),2)
+    assert.equal(await row.locator('strong').textContent(),name)
+    report.passed.push('选择 v1 建场景、归档两版、旧场景仍开原版但放置列表不含模型、恢复两版')
+    assert.deepEqual(network.filter(([,,s])=>s>=400).map(([m,,s])=>[m,s]),[['DELETE',409],['PUT',409]])
+    assert(!issues.some(s=>!s.includes('powerPreference')&&!s.includes('409')),JSON.stringify(issues))
+    console.log(backend,report.passed)
+  }catch(error){
+    report.failure=error.stack
+    console.error(backend,error.message,issues.slice(-2))
+    await shot(p,dir,'failure').catch(()=>{})
+    process.exitCode=1
+  }finally{
+    await result(dir,report)
+    await ctx.close()
+  }
+}
+await browser.close()

@@ -1,0 +1,140 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {frames,monitor,out,ready,result,shot,workspace} from './browser.mjs'
+
+const browser=await chromium.launch({channel:'chrome'})
+try{
+  for(const backend of process.env.BACKEND?[process.env.BACKEND]:['webgpu','webgl2']){
+    const dir=await out((process.env.RUN||'visuals-editor')+'/'+backend)
+    const p=await browser.newPage({viewport:{width:1280,height:720},locale:'zh-CN'})
+    const {network,issues}=monitor(p)
+    const report={backend,chrome:browser.version(),network,issues}
+    const key=k=>p.keyboard.press(k)
+    const id=k=>p.locator('#'+k)
+    const click=async(...keys)=>{for(const k of keys)await id(k).click();await frames(p)}
+    const field=async(k,val)=>{await id(k).fill(String(val));await id(k).press('Enter');await frames(p)}
+    const pos=()=>p.locator('#inspect .pose input').evaluateAll(q=>q.map(n=>n.valueAsNumber))
+    const name=()=>id('placementName').inputValue()
+    const save=async method=>{
+      const wait=p.waitForResponse(r=>r.request().method()===method&&r.url().includes('/scenes'))
+      await click('save')
+      const r=await wait
+      assert.equal(r.status(),method==='POST'?201:200,(await r.text()).slice(0,170))
+      const data=await r.json()
+      assert.deepEqual(data.document,r.request().postDataJSON())
+      return data.document
+    }
+    const setPosition=async coords=>{
+      for(const [k,v] of coords.entries()){
+        const input=p.locator('#inspect .pose input').nth(k)
+        await input.fill(String(v))
+        await input.press('Enter')
+        await frames(p)
+      }
+      assert.deepEqual(await pos(),coords)
+    }
+    const drop=async (kind,params,xyz)=>{
+      await key('Shift+a')
+      await click('add-'+kind,'pointCenter')
+      await id('placeVisual').waitFor()
+      for(const [k,v] of Object.entries(params))await field('visual-'+k,v)
+      await setPosition(xyz)
+    }
+    p.setDefaultTimeout(13000)
+    try{
+      await workspace(p,'DigitalHub2',backend)
+      await key('Shift+a')
+      await shot(p,dir,'menu')
+      await click('add-radar')
+      await shot(p,dir,'pick')
+      await key('Escape')
+      assert(!/特效/.test(await id('count').innerText()))
+      await click('createShape','add-radar')
+      await p.mouse.click(559,341)
+      await id('visual-sweep').waitFor()
+      report.picked=await pos()
+      await field('visual-radius',-1)
+      assert.equal(await id('visual-radius').inputValue(),'-1')
+      assert.match(await p.locator('.visual-fields output').first().innerText(),/尺寸/)
+      await id('visual-radius').focus()
+      await key('Escape')
+      assert.equal(await id('visual-radius').inputValue(),'50')
+      await field('visual-radius',13)
+      await field('visual-sweep',120)
+      await field('visual-speed',-72)
+      await field('visual-opacity',93)
+      await key('F2')
+      assert(await id('placementName').evaluate(el=>el===document.activeElement))
+      await field('placementName','屋面 · 巡检')
+      await shot(p,dir,'radar')
+      await click('placeVisual','pointCenter')
+      assert.notDeepEqual(await pos(),report.picked)
+      await click('undo')
+      assert.deepEqual(await pos(),report.picked)
+      const handle=p.locator('#inspect .handle').first()
+      const {x,y}=await handle.boundingBox()
+      await p.mouse.move(x+6,y+5)
+      await p.mouse.down()
+      await p.mouse.move(x+64,y+4,{steps:6})
+      assert.notDeepEqual(await pos(),report.picked)
+      await key('Escape')
+      await p.mouse.up()
+      assert.deepEqual(await pos(),report.picked)
+      report.focusAfterCancel=await p.evaluate(()=>document.activeElement.tagName)
+      assert.notEqual(report.focusAfterCancel,'INPUT')
+      await key('Control+d')
+      assert.match(await name(),/副本/)
+      await click('remove')
+      assert.match(await id('count').innerText(),/1 个特效/)
+      await drop('shield',{radius:12,height:9},[36,1,-14])
+      await drop('ring',{radius:8,speed:.4},[33,1,12])
+      await drop('flame',{height:8,width:4,strength:1.25,lacunarity:4,magnitude:3},[-31,4,0])
+      await drop('smoke',{height:17,width:6},[-31,9,0])
+      await drop('spray',{height:8,width:13,depth:1.2,angle:22},[8,2,10])
+      await click('look')
+      await shot(p,dir,'spray')
+      await drop('snow',{height:42,width:118,density:6},[0,-1,0])
+      await click('look','visibility')
+      const initial=await save('POST')
+      assert.equal(initial.shapes.length,7)
+      assert.equal(initial.shapes.at(-1).visible,false)
+      await click('undo')
+      const doc=await save('PUT')
+      assert.notEqual(doc.shapes.at(-1).visible,false)
+      report.shapes=doc.shapes.map(s=>[s.kind,s.speed,s.points[0]])
+      assert.equal(doc.shapes[0].speed,-72)
+      assert.equal(doc.shapes[0].sweep,120)
+      assert.equal(doc.shapes[0].opacity,.93)
+      await p.reload()
+      await ready(p)
+      assert.match(await id('count').innerText(),/7 个特效/)
+      await p.locator('.tree-label').filter({hasText:'屋面 · 巡检'}).click()
+      assert.deepEqual(await pos(),report.picked)
+      await shot(p,dir,'reopen')
+      await click('preview')
+      await shot(p,dir,'preview')
+      await key('Escape')
+      await id('visual-radius').waitFor()
+      for(const [width,height] of [[1024,768],[390,844],[320,640]]){
+        await p.setViewportSize({width,height})
+        await frames(p)
+        await key('Shift+a')
+        await id('shapeMenu').waitFor()
+        await shot(p,dir,'menu-'+width)
+        assert(await id('shapeMenu').evaluate(m=>m.scrollWidth<=m.clientWidth&&m.getBoundingClientRect().bottom<=innerHeight))
+        await click('add-flame','pointCenter')
+        await id('visual-strength').waitFor()
+        assert(await id('inspect').evaluate(m=>m.scrollWidth<=m.clientWidth))
+        await shot(p,dir,'flame-'+width)
+        await click('remove')
+      }
+      assert.deepEqual(issues.filter(i=>!i.includes('powerPreference')),[])
+      console.log(backend,report.shapes)
+    }catch(e){
+      report.failure=e.stack.slice(0,810)
+      console.error(report.failure,issues.slice(-4))
+      await shot(p,dir,'failure').catch(()=>{})
+      process.exitCode=1
+    }finally{await result(dir,report);await p.close()}
+  }
+}finally{await browser.close()}

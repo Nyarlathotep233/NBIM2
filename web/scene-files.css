@@ -1,0 +1,33 @@
+.file-control{position:relative;flex:none}
+.bench #sceneMenu{padding:0 3px;color:#a5b5c6;margin-left:-5px}
+.bench #sceneMenu[aria-expanded=true]{background:#2a3542;color:var(--accent)}
+#fileActions{position:absolute;top:calc(100% + 6px);left:0;z-index:6;width:214px;padding:5px;margin:0;
+  border:1px solid #3a4552;background:#1d242e;border-radius:9px;box-shadow:0 10px 30px #05091161}
+#fileActions{max-height:calc(100dvh - 78px);overflow:auto}
+#fileActions hr{border:none;height:1px;background:#343e49;margin:4px}
+.cover-choices{display:flex;gap:14px}
+.cover-choices label{flex:1;cursor:pointer;min-width:0}
+.cover-choices input{accent-color:var(--accent);margin:0 6px 0 0;vertical-align:-2px}
+.cover-choices img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0c1117;display:block;margin-bottom:9px;border-radius:5px}
+.cover-choices label:has(:checked) img{outline:2px solid var(--accent);outline-offset:2px}
+#fileActions button{width:100%;justify-content:flex-start;gap:10px;padding:0 10px;min-height:33px;color:#e2e8f0}
+#fileActions svg{color:#a1b0c3}
+#fileActions #clearScene:hover,#fileActions #clearScene:hover svg{color:#ffad99}
+#sceneDialog form{display:grid;gap:16px}
+#sceneDialog .file-list{max-height:35dvh;overflow:auto;background:#151a21;border-radius:6px}
+.file-list .inline{gap:12px;padding:12px;color:#e4eaf3}
+.file-list .inline+.inline{border-top:1px solid var(--edge)}
+.file-list .inline>svg{color:var(--accent)}
+.file-list .inline>div{min-width:0}
+.file-list strong,.file-list small{display:block;font-size:13px}
+.file-list small,#sceneDialog p{font-size:12px;margin-top:3px;color:#a4b4c5}
+#sceneDialog label{color:#c3cfdd;font-size:13px}
+#sceneDialog input[type=text],#sceneDialog select{display:block;margin-top:6px;width:100%;height:34px;
+  background:var(--input);border:1px solid #36414e;padding:0 8px;border-radius:5px;color:#eef4fc}
+#sceneDialog input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--accent)}
+#sceneDialog form>*{min-width:0}
+#fileResult,.file-list small.failed{color:#ffab92;overflow-wrap:anywhere}
+#fileResult:empty{display:none}
+#recoverCopy{margin-left:16px;color:#fff1e0;background:#ffffff12;border-color:#edb4a440}
+#tree .folder-row .tree-label svg{color:#57cfbf}
+#tree .folder-row .tree-label{color:#cae9e6;font-size:13px}

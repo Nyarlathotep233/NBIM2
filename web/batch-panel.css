@@ -1,0 +1,25 @@
+.batch .shape-group{padding-block:10px 14px}
+.batch b{font-size:12px;font-weight:550}
+.batch button:not(.primary){min-height:26px;padding-inline:5px;font-size:12px}
+.batch #batchAdd,.batch #shapeImport,.batch .batch-end button{color:var(--accent)}
+.batch #batchAdd,.batch #shapeImport{gap:4px}
+.batch #batchProfile{font-size:12px;color:var(--quiet)}
+.batch #batchProfile summary{cursor:pointer;line-height:24px}
+.batch #batchProfile[open] summary{color:var(--accent)}
+.batch #batchProfile>svg{display:block;box-sizing:border-box;width:100%;height:92px;margin:8px 0;background:#111924;border:1px solid var(--edge);color:var(--accent);border-radius:5px}
+.batch #batchVertices>div{margin-top:4px}
+.batch #batchVertices span{flex:none;width:15px;font-variant-numeric:tabular-nums}
+.batch #batchVertices input{flex:1}
+.batch-members{border-top:1px solid var(--edge)}
+.batch #batchCount,.batch-end,.batch #batchLength{color:var(--quiet);font-size:12px}
+.batch #batchMember{display:grid;gap:10px}
+.batch #batchIndex{flex:1}
+.batch #batchRemove{margin-left:4px}
+.batch #batchRemove:hover{color:#ff9e89}
+.batch-xyz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+.batch .batch-xyz label{position:relative;min-width:0;color:#95a8bc;font-size:11px;display:block;text-indent:6px;line-height:30px}
+.batch-xyz label:focus-within{color:transparent}
+.batch .batch-xyz input[type=number]{position:absolute;inset:0;width:100%;text-indent:0;font-size:12px;padding-inline:18px 3px;background:transparent}
+.batch .batch-xyz input:focus{padding-left:4px;background:var(--input)}
+.batch #batchLength{font-variant-numeric:tabular-nums}
+.batch #batchMember .shape-row label{min-width:0}

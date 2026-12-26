@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBIM2 · 独立视口</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+  <header><b>NBIM<span>2</span></b><strong>独立视口</strong><select id="scene" aria-label="场景与模型"></select><a href="/?study=library">场景工作区</a></header>
+  <section>
+    <canvas aria-label="三维视口" tabindex="0"></canvas>
+    <div id="hostStart" hidden>
+      <h2></h2>
+      <select id="project" aria-label="选择项目" hidden><option value="">选择项目…</option></select>
+    </div>
+    <output id="error" role="alert" hidden></output>
+  </section>
+  <aside>
+    <h2>构件定位</h2>
+    <label>实例<select id="instance"></select></label>
+    <label>查找构件<input id="search" type="search" placeholder="名称、类型或 GlobalId"></label>
+    <select id="object" aria-label="几何构件"></select>
+    <div class="row"><button id="locate">选中并聚焦</button><button id="deselect">取消选中</button><button id="fit">全景</button></div>
+    <div id="selectionTools"></div>
+    <label id="portTool" hidden><input id="neighbors" type="checkbox">标出端口直连件 <span id="neighborCount"></span></label>
+    <select id="peerList" aria-label="转到直连构件" hidden></select>
+    <h2 id="colorScope">临时着色</h2>
+    <div class="row">
+      <input id="color" aria-label="临时颜色" type="color" value="#ef8133">
+      <button id="apply">应用颜色</button><button id="clear">解除颜色</button>
+    </div>
+    <div id="binding"></div>
+    <h2>视口回传</h2>
+    <output id="result">未选择构件</output>
+    <button id="close">关闭场景</button>
+  </aside>
+</main>
+<script type="module" src="/web/host.ts"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.place-point{display:flex;align-items:center;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:5px 6px 5px 13px;gap:6px;white-space:nowrap;max-width:calc(100% - 12px)}
+.place-point>svg,.place-point #pointCenter{color:var(--accent)}
+.place-point #pointCenter{margin-left:4px;background:#26363f;flex:none}
+.place-point #pointCancel{flex:none}
+#pointMove{font-size:12px;gap:4px}
+#pointMove .cut{max-width:24ch;color:#bdd1de;margin-right:5px}
+#pointMove b{padding-right:6px;font-weight:600}
+#pointMove button{flex:none;padding:0 6px}
+#pointMove #vertexSnap[aria-pressed=true]{background:#1e3c3d;color:var(--accent)}
+#pointMove #vertexSnap.acquired{box-shadow:inset 0 0 0 1px var(--accent)}
+@container stage (max-width:390px){
+  #pointMove{flex-wrap:wrap;justify-content:center;padding:6px 8px}
+  #pointMove .cut{flex-basis:100%;max-width:100%;text-align:center}
+}

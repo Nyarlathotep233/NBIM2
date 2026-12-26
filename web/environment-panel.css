@@ -1,0 +1,51 @@
+.viewMenu #airViews>#globe{margin:0;width:auto}
+.preview #airViews #environment{display:none}
+#lighting{font-size:12px}
+#lighting .section-title{background:var(--panel);position:sticky;top:0;z-index:1;border-top:none}
+#lighting .air-group{padding:10px 16px;border-top:1px solid var(--edge)}
+.air-group :is(strong,summary){display:block;font-weight:550;padding:4px 0 7px}
+.air-group summary{display:list-item;margin-top:6px;color:#b9c7d5;cursor:pointer}
+.air-group summary::marker{font-size:10px}
+.air-group summary:hover{color:white}
+#lighting :is(input[type=range],input[type=checkbox]){cursor:pointer;margin:0;accent-color:var(--accent)}
+.air-field,.air-select,.air-tint,.air-toggle{display:grid;grid-template-columns:59px minmax(0,1fr);align-items:center;gap:9px;color:#b2becb;min-height:36px}
+.air-toggle{grid-template-columns:14px auto;cursor:pointer}
+.air-field{grid-template-columns:59px minmax(30px,1fr) minmax(77px,32%);gap:8px}
+.air-field input[type=range]{height:18px;width:100%;min-width:0}
+@supports selector(input::-webkit-slider-thumb){
+  .air-field input[type=range]{appearance:none;background:linear-gradient(to right,var(--accent) var(--fill),#405062 var(--fill)) center / 100% 3px no-repeat}
+  .air-field input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#bbefe9;box-shadow:0 0 0 2px var(--panel)}
+  .air-field input[type=range]:is(:hover,:focus-visible)::-webkit-slider-thumb{background:var(--accent);box-shadow:0 0 0 4px #62dcc52e}
+}
+.air-field span,.air-select select,.air-tint input{border:1px solid #343e49;border-radius:5px;height:29px;color:#dde7f1;background:var(--input);width:100%;min-width:0}
+.air-select select{padding-inline:6px}
+.air-select.air-image{grid-template-columns:59px minmax(0,1fr) auto}
+.air-image select[aria-busy]{cursor:progress;border-color:var(--accent)}
+.bench .air-image button{width:26px;height:28px;padding:0}
+#airCube[open]{margin-bottom:10px}
+#airWeather .weather-switches{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#airWeather{scroll-margin-top:45px}
+#airWeather .weather-switches strong{padding:0}
+#airWeather .air-toggle{gap:5px;min-width:45px}
+#airWeather>div+div{border-top:1px solid var(--edge);padding:5px 0}
+#airCube .inline{margin-top:7px}
+#airCube[aria-busy] #applyCube{cursor:progress}
+#cubeIssue:not(:empty){display:block;color:#ffb49f;line-height:1.5;padding:4px 0}
+.air-field span{display:flex;align-items:center;gap:3px;color:var(--quiet);padding:0 6px;justify-content:flex-end}
+.air-field input[type=number]{text-align:right;padding:0;margin:0;width:100%;min-width:0;appearance:textfield;background:none;border:none;color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.air-field input::-webkit-inner-spin-button{appearance:none}
+.air-field span:focus-within{border-color:var(--accent)}
+.air-field input[type=number]:focus{outline:none}
+.air-tint{grid-template-columns:59px minmax(30px,1fr) auto}
+.air-tint input{cursor:pointer;padding:4px 6px}
+.air-tint input::-webkit-color-swatch-wrapper{padding:0}
+.air-tint input::-webkit-color-swatch{border:0;border-radius:3px}
+.air-tint output{font-size:11px;min-width:58px;text-align:right;text-transform:uppercase}
+.air-presets{padding:2px 16px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#lighting .air-presets button{display:grid;justify-content:stretch;gap:6px;border:1px solid var(--edge);background:var(--raised);color:var(--ink);padding:0 0 6px;font-size:11px;overflow:hidden}
+#lighting .air-presets button:hover{border-color:var(--accent)}
+.air-presets i{display:block;height:32px;background:radial-gradient(circle at 30% 74%,#fff9d4 0 6%,transparent 8%),linear-gradient(#87b3d3,#fddca7)}
+#air-noon i{background:radial-gradient(circle at 54% 29%,white 0 6%,transparent 9%),linear-gradient(#4286cd,#d6f4ff)}
+#air-evening i{background:radial-gradient(circle at 75% 92%,#ffe7a8 0 8%,transparent 10%),linear-gradient(#514987,#dc8573 72%,#febc78)}
+#air-night i{background:linear-gradient(#0b1223,#243e6a)}
+#airIssue:not(:empty){position:sticky;bottom:0;padding:10px 16px;display:block;color:#ffb49f;line-height:1.55;background:#30242a}

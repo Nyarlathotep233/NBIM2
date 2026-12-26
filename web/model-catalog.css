@@ -1,0 +1,48 @@
+#resources{display:grid;grid-template-columns:minmax(180px,22%) minmax(0,1fr);gap:26px;margin-top:20px}
+#resources :where(.phase-browser,.model-content){min-width:0}
+#resources :where(.models-line,.phase-row,#phaseTools,.transfer){display:flex;align-items:center;gap:6px}
+#resources .models-line{margin:0 0 12px;min-height:34px}
+#resources .models-line b{font-size:12px;letter-spacing:.06em;color:var(--quiet);padding-left:6px}
+#resources .models-line h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:560}
+#resources .models-line button:not(#addModel),#modelJobs button,#phaseTree button[id]{color:var(--quiet);background:none;padding:0 6px;min-height:28px}
+#resources :is(.models-line,#modelJobs,#phaseTree) button:hover{background:#303a45;color:var(--accent)}
+#phaseTools{gap:0}
+#phaseTree .phase-row{border-radius:6px;margin:2px 0;min-height:36px;gap:0}
+#phaseTree .phase-row:has([aria-pressed=true]){background:#1c393a;color:var(--accent)}
+#phaseTree button[data-phase]{min-height:36px;flex:1;min-width:0;background:none;padding:0 8px 0 0}
+#phaseTree .phase-row :is(i,button[id]){width:22px;padding:0;flex:none}
+#phaseTree button[aria-expanded=true] svg{transform:rotate(90deg)}
+#phaseTree span{overflow:hidden;text-overflow:ellipsis;text-align:left;flex:1}
+#phaseTree small{font-variant-numeric:tabular-nums;color:var(--quiet)}
+#phaseTree svg{flex:none}
+#phaseTree .phase-row:has([data-phase=archive]){margin-top:18px}
+#resources .catalog{padding:0 0 30px}
+#resources .catalog p{margin:12vh 0}
+#resources .source-model{border:0;background:none;padding:16px;gap:14px}
+#resources .source-model>svg{color:#77d5c9;flex:none}
+#resources .main-meta span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#resources .row-actions{margin-left:0;gap:0}
+#resources select{background:#12181e;border-color:#313c46;border-radius:5px;font-size:12px;padding:0 6px;min-height:29px}
+#resources .transfer{gap:10px;padding:9px 12px;margin-bottom:8px;background:#1d262e;border-radius:7px;font-size:12px;color:var(--accent)}
+#modelJobs .transfer div{flex:1;min-width:0}
+#modelJobs .transfer strong{color:#d9e2ee;font-size:13px}
+#modelJobs .transfer small{font-size:12px;overflow-wrap:anywhere}
+#modelJobs .transfer[data-state=failed]{color:#ffad99}
+#sceneAction form>label{font-size:12px;color:var(--quiet)}
+#sceneAction label :is(input,select){display:block;margin-top:6px;border-radius:6px;border:1px solid #354354;background:#121920;width:100%;height:36px;padding:0 10px;color:#eef4f9;font-size:13px}
+#sceneAction .model-ids{display:grid;font-size:12px;gap:4px;color:var(--quiet)}
+#sceneAction code{color:#ced8e0;user-select:all;overflow-wrap:anywhere}
+#archiveModel{justify-self:start;padding:0;background:none;color:#f2b382}
+@media(max-width:790px){
+  #resources{grid-template-columns:minmax(0,1fr);gap:14px}
+  #phaseTree{max-height:min(36vh,238px);overflow:auto}
+  #resources .phase-browser{background:#192129;border:1px solid var(--edge);padding:6px 10px;border-radius:9px}
+  #resources .phase-browser .models-line{margin:0}
+  #phaseTree .phase-row:has([data-phase=archive]){margin-top:6px}
+}
+@media(max-width:540px){
+  #resources .source-model{padding:8px}
+  #resources .catalog article{grid-template-columns:minmax(0,1fr) auto;padding:6px}
+  #resources .catalog select{margin-left:8px;max-width:100%;justify-self:start}
+  #resources .main-meta span{white-space:normal;overflow-wrap:anywhere}
+}

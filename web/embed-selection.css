@@ -1,0 +1,14 @@
+:host{color:inherit;font:inherit}
+*{box-sizing:border-box}
+.bar{display:flex;flex-wrap:wrap;gap:5px;padding-block:8px}
+input,button,select{font:inherit;font-size:max(12px,.95em);color:inherit;background:transparent;border-radius:5px;
+  border:1px solid color-mix(in srgb,currentColor 24%,transparent);padding:4px 7px;min-width:0;min-height:30px}
+button,select{cursor:pointer}
+select{flex:1 0 5em;width:0}
+option{background:Canvas;color:CanvasText}
+button:hover,select:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+input{width:100%}
+.matches{max-height:154px;overflow:auto;margin-top:5px}
+.matches button{display:block;border:0;padding:6px;text-align:left;width:100%}
+.cut{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+small{opacity:.76}

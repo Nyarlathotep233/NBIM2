@@ -1,0 +1,24 @@
+.sheet-split{display:contents}
+.sheet-split.with-sheet{display:flex;flex:1;flex-wrap:wrap;grid-area:stage;min-height:0;min-width:0;container:split / size}
+.bench .with-sheet .stage{flex:1;min-width:0;min-height:0}
+.sheet-pane{display:none}
+.with-sheet .sheet-pane{display:flex;order:-1;flex-direction:column;width:clamp(264px,41%,560px);border-right:1px solid var(--edge);min-height:0;background:var(--panel)}
+.sheet-pane :is(header,.mark-options,.mark-scope){display:flex;align-items:center;gap:3px;padding:5px 7px;flex:none}
+.sheet-pane :is(select,input){min-width:0;height:29px;flex:1;padding:0 5px;font-size:12px}
+.sheet-pane :is(select,input):focus{outline-offset:0}
+.sheet-pane input[type=color]{padding:3px;flex:0 0 30px;cursor:pointer}
+.sheet-pane .mark-scope{padding-top:0;gap:8px;color:var(--quiet);font-size:12px}
+.sheet-pane .mark-scope span{flex:1}
+.bench .sheet-pane button{padding:0 5px;min-height:28px;font-size:12px;gap:5px}
+.bench .sheet-pane #markSheet{padding:0 8px;background:#213d3e;color:var(--accent)}
+.sheet-pane .sheet-view{flex:1}
+.bench .sheet-view svg[role=group]{pointer-events:auto}
+.bench.preview .sheet-pane :is(header button:not(#closeSheet),.mark-scope,.mark-options :not(select,option)){display:none}
+@container split (width < 640px){
+  .with-sheet .sheet-pane{width:100%;height:45%;border-right:none;border-bottom:1px solid var(--edge)}
+  .bench .with-sheet .stage{height:55%;flex-basis:100%}
+}
+@container split (height < 500px) and (width < 640px){
+  .sheet-pane :is(header,.mark-options,.mark-scope){padding-block:1px}
+  .sheet-pane .sheet-zoom{bottom:2px;left:5px;transform:none}
+}

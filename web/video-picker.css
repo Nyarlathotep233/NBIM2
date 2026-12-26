@@ -1,0 +1,8 @@
+#videoLibrary{width:min(640px,95vw)}
+#videoLibrary .binding input[hidden]{display:none}
+#videoLibrary .binding{padding:12px 0 0}
+#videoLibrary .binding .inline{padding:0;gap:8px}
+#videoLibrary .binding select{margin:0;min-width:0}
+#videoLibrary video:not([hidden]){display:block;width:100%;max-height:48vh;aspect-ratio:16/9;background:#080b10;border-radius:6px;margin:14px 0 2px}
+#videoLibrary output{display:block;font-size:12px;color:var(--quiet);padding:6px 0;overflow-wrap:anywhere}
+#videoLibrary .inline button{flex:none}

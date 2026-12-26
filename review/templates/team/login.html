@@ -1,0 +1,21 @@
+{% extends "team/base.html" %}
+{% block page %}
+<main class="entry">
+  <section class="identity">
+    <div class="brand"><svg width="26" height="28" viewBox="0 0 24 26" fill="currentColor"><path d="M1 6 12 0 23 6 12 12Z"/><path opacity=".64" d="M1 9 11 15V26L1 20Z"/><path opacity=".86" d="M23 9 13 15V26L23 20Z"/></svg><b>NBIM<span>2</span></b></div>
+    <div class="sketch" aria-hidden="true">
+      <div></div><div></div><div></div><div></div><div></div>
+    </div>
+    <span>空间工作室</span>
+  </section>
+  <form method="post">
+    <h1>{% if platform %}平台管理登录{% else %}登录工作室{% endif %}</h1>
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {{ form.as_div }}
+    <button class="primary">登录</button>
+    {% if platform %}<a href="/login/">返回工作室登录</a>{% else %}<a href="/platform/login/">平台管理员登录</a>{% endif %}
+    {% if unified %}<a href="/">返回工作室首页</a>{% endif %}
+  </form>
+</main>
+{% endblock %}

@@ -1,0 +1,49 @@
+.bench .analysis-bar{position:absolute;left:50%;top:67px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 12px);padding:5px;font-size:12px;z-index:1}
+#sliceControl:not([hidden])~.analysis-bar{top:151px}
+.bench .analysis-bar .inline{gap:4px}
+.bench .analysis-bar button{padding:0 7px;gap:5px;font-size:12px}
+.analysis-bar output:not(:empty){display:block;max-width:300px;color:#ffbea2;padding:6px}
+#explodeScope{width:135px;min-width:72px;padding:6px 4px;color:#f0f6fc;background:#25313d;border:1px solid #425262;border-radius:5px;font-size:12px;text-overflow:ellipsis}
+#explodeRange{width:110px;min-width:40px;accent-color:var(--accent);cursor:pointer}
+.analysis-bar .split-axes{border-right:1px solid #435260;padding-right:5px}
+.analysis-bar .vertical svg{transform:rotate(90deg)}
+.split-percent{display:flex;align-items:center;gap:2px;color:#afbdcb;padding:0 7px;background:#25313d;border:1px solid #425262;border-radius:5px}
+.split-percent:focus-within{border-color:var(--accent)}
+.bench .split-percent input{appearance:textfield;width:42px;height:27px;min-width:0;text-align:right;font-variant-numeric:tabular-nums;font-size:12px;background:none;border:0;color:white;padding:0;outline:0}
+.split-percent input::-webkit-inner-spin-button{appearance:none}
+.bench #swipePercent{width:58px}
+.sight-picking>canvas{cursor:crosshair!important}
+.sight-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#095dae;stroke-width:1.3;stroke-linejoin:round}
+.sight-outline path:first-child{stroke-opacity:.72}
+.sight-outline circle{fill:#1469db;stroke:white;stroke-width:1.8}
+.sight-outline circle:last-child{fill:#192a3c}
+.bench .sight-panel{width:320px}
+#sightPick,#sightResult{flex:1;min-width:0;padding-left:7px}
+#sightResult b{font-weight:500;display:flex;align-items:center;gap:4px;white-space:nowrap}
+#sightResult b:before{content:'';background:#54dbb3;width:8px;height:8px;border-radius:50%}
+#sightResult b+b:before{background:#fd805f;border-radius:1px;margin-left:4px}
+#sightLength{color:#c6d4e1;font-variant-numeric:tabular-nums;margin-left:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sightOptions{margin-top:5px;border-top:1px solid #ffffff21;padding-top:6px}
+#sightOptions label{flex:1;min-width:0;white-space:nowrap;padding-inline:5px}
+#sightOptions input{flex:1}
+#swipeList{max-height:min(38vh,240px);overflow:auto;border-top:1px solid #ffffff22;padding:6px 5px 1px;margin-top:5px;color:#c2ceda}
+#swipeList label{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:3px 0}
+#swipeList select{padding:4px 8px;font-size:12px;border:1px solid #425262;background:#25313d;color:#ecf3fa;border-radius:4px}
+.split-line{position:absolute;inset:0;pointer-events:none}
+.split-line::before{content:'';position:absolute;background:#e6fff9;box-shadow:0 0 3px #001d2a99}
+#swipeHandle{position:absolute;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;pointer-events:auto;touch-action:none}
+#swipeHandle span{display:grid;place-items:center;background:#192531;border:1px solid #b0dbd6;border-radius:9px;color:#c6f4ec;height:38px;width:26px;box-shadow:0 2px 5px #0b172844}
+#swipeHandle:is(:hover,:focus-visible,:active) span{background:#203d46;color:#89ffed;border-color:var(--accent)}
+.split-line[data-axis=x]::before{left:calc(var(--at) - 1px);width:2px;height:100%}
+.split-line[data-axis=x] #swipeHandle{cursor:ew-resize;top:0;bottom:0;width:20px;left:clamp(4px,calc(var(--at) - 10px),100% - 24px)}
+.split-line[data-axis=y]::before{top:calc(var(--at) - 1px);height:2px;width:100%}
+.split-line[data-axis=y] #swipeHandle{cursor:ns-resize;left:0;right:0;height:20px;top:clamp(4px,calc(var(--at) - 10px),100% - 24px)}
+.split-line[data-axis=y] #swipeHandle span{transform:rotate(90deg)}
+@media(max-width:610px){
+  .preview .analysis-bar{top:124px}
+  .preview #sliceControl:not([hidden])~.analysis-bar{top:212px}
+}
+@media(max-width:345px){
+  .bench .analysis-bar .inline{gap:1px}
+  .bench .analysis-bar button{padding-inline:4px}
+}

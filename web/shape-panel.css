@@ -1,0 +1,84 @@
+.left-pane>.tabs{gap:3px}
+.left-pane>.tabs :is(#upload,#createShape){padding:0;width:29px}
+.left-pane #createShape:is(.active,[aria-expanded=true]){color:var(--accent)}
+.left-pane #createShape.active:after{display:none}
+.foot #count{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#shapeMenu{position:fixed;inset:auto;margin:0;padding:8px;width:min(470px,94vw);max-height:calc(100dvh - 96px);overflow:auto;border:1px solid #414c5b;box-shadow:0 14px 34px #040c1e50;border-radius:10px;background:var(--panel);color:var(--quiet)}
+#shapeMenu:popover-open{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#shapeMenu>div{display:grid;grid-template-columns:1fr 1fr;gap:3px;align-content:start}
+#shapeMenu .art-items{padding-left:9px;margin-left:-8px;border-left:1px solid var(--edge)}
+@media(max-width:515px){
+  #shapeMenu:popover-open{width:min(260px,94vw);grid-template-columns:1fr;gap:6px}
+  #shapeMenu .art-items{padding:6px 0 0;margin:0;border-left:none;border-top:1px solid var(--edge)}
+}
+#shapeMenu b,#shapeMenu kbd{padding:6px 10px 9px;font:500 12px system-ui}
+#shapeMenu kbd{text-align:right}
+#shapeMenu .land-tools{grid-column:1/-1;border-top:1px solid var(--edge);margin-top:4px;padding-top:10px}
+#shapeMenu .art-items b{grid-column:1/-1}
+#shapeMenu button{min-height:37px;justify-content:start;padding:0 9px;color:var(--ink)}
+#shapeMenu button svg,.shape-head>svg{color:var(--accent)}
+#shapeMenu button:hover{background:#253b41}
+#shapeBar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:4px;max-width:calc(100% - 16px);white-space:nowrap}
+#shapeBar button{height:30px;min-height:30px;padding-inline:7px}
+#shapeBar .primary{padding-inline:9px}
+#shapeBar small{font:12px system-ui;color:var(--quiet)}
+#shapeBar #resumeShape{color:var(--accent);gap:7px}
+#shapeBar.paused>:not(#resumeShape){display:none}
+.stage:has(.survey:not([hidden]),#walkPanel:not([hidden]),.note-prompt:not([hidden])) #shapeBar.paused{bottom:auto;top:66px}
+.shape-hint{font-size:12px;color:#cedbea;margin:0 3px}
+.stage:has(#shapeBar:not([hidden])) #pickHint{display:none}
+#shapePanel{min-height:0;flex:1;display:flex;flex-direction:column}
+.shape-body{min-height:0;flex:1;overflow:auto}
+.shape-level .shape-param{flex:1}
+#shapePanel #levelPoints{padding-inline:5px;color:var(--accent);font-size:12px}
+#shapePanel .inline,.shape-row,.shape-param,.shape-name,.shape-group label{display:flex;align-items:center;gap:8px}
+#shapePanel .shape-head,.shape-foot{padding:11px 15px 0;background:var(--panel)}
+#shapePanel .shape-head button{min-height:26px;padding-inline:6px;font-size:12px}
+#shapePanel .shape-foot{padding:10px 13px;border-top:1px solid var(--edge)}
+#shapePanel .section-title{padding-bottom:2px}
+.shape-group{display:flex;flex-direction:column;gap:10px;padding:11px 15px 16px}
+.shape-group .shape-row,.shape-group .shape-param,.shape-group>label{justify-content:space-between;font-size:12px;color:var(--quiet);min-width:0;min-height:24px}
+.shape-row strong,.shape-name{font-weight:500;color:var(--ink)}
+.shape-row strong{max-width:68%;overflow-wrap:anywhere;text-align:right}
+.shape-group .shape-target select{width:70%}
+#shapePanel select[aria-busy=true]{border-color:var(--accent)}
+.ground-result output{color:var(--accent);font-variant-numeric:tabular-nums}
+.shape-name{font-size:14px;overflow-wrap:anywhere;margin:0 0 4px}
+.shape-name i{flex:none;width:12px;height:12px;border-radius:3px}
+.shape-group label{cursor:pointer}
+.shape-group input:not([type=checkbox],[type=range]),.shape-group select{
+  border:1px solid var(--edge);border-radius:5px;background:var(--input);color:var(--ink);padding:0 8px;
+  min-width:0;min-height:0;height:29px;text-overflow:ellipsis;font-variant-numeric:tabular-nums;
+}
+.shape-group input[type=checkbox],.shape-group input[type=range]{margin:0;cursor:pointer;accent-color:var(--accent)}
+.shape-group input[type=checkbox]{width:14px;height:14px}
+.shape-group input[type=range]{min-width:0;flex:1}
+.shape-group input[type=number]::-webkit-inner-spin-button{appearance:none}
+.shape-group .shape-row input[type=color]{cursor:pointer;width:40px;padding:2px 3px;background:none;border:1px solid #3b4651}
+.shape-group input[type=color]::-webkit-color-swatch-wrapper{padding:1px}
+.shape-group input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}
+.shape-group .shape-row>label:first-child{min-width:60px}
+.shape-param input,.shape-row select,#shapeHex{flex:1;max-width:65%}
+.shape-param input{margin-left:auto}
+.shape-param span{flex:none;width:24px;margin-right:-4px}
+.shape-row #shapeOpacity{width:46px;height:25px;padding-inline:4px;text-align:center}
+#shapePanel .point-editor{max-height:clamp(155px,36vh,350px);margin-top:4px;flex:none}
+#shapePanel .point-row input{height:26px;padding-inline:4px}
+#shapeIssue{color:#ffbd9b;font-size:12px;padding:6px 14px;overflow-wrap:anywhere}
+#shapeIssue:empty{display:none}
+#editShape{margin-top:9px}
+@media(max-width:1290px) and (min-width:881px){
+  .left-pane>.tabs button:is(#hierarchy,#assets){gap:5px;padding:0 6px}
+  .shape-hint{display:none}
+}
+@media(max-width:1100px) {
+  #shapeBar{left:12px;transform:none}
+  #shapeBar .shape-hint{display:none}
+}
+@media(max-width:370px) {
+  #shapeBar{gap:0;left:5px;padding:4px 2px}
+  #shapeBar .line{margin:0 3px}
+  #shapeBar small{display:none}
+  #shapeBar button{padding-inline:6px}
+  .left-pane>.tabs button:is(#hierarchy,#assets){gap:4px;padding:0 5px}
+}

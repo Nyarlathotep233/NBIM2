@@ -1,0 +1,15 @@
+.heat-panel .shape-group+.shape-group{border-top:1px solid var(--edge)}
+#heat-data{width:100%;min-height:68px;resize:vertical;white-space:pre;overflow:auto;background:#10161d;border:1px solid #34404d;padding:7px 9px;line-height:1.6;border-radius:5px;color:var(--ink);font:12px/1.6 ui-monospace,monospace}
+#heat-data:focus{border-color:var(--accent);outline:none}
+#heat-count{color:var(--accent)}
+.heat-pair .shape-param{display:grid;grid-template-columns:1fr auto;flex:1;min-width:0;gap:4px}
+#shapePanel .heat-pair .shape-param{display:grid;gap:4px}
+.heat-pair .shape-param input{grid-column:1;max-width:none;width:100%;min-width:0}
+.heat-pair .shape-param span{width:auto;margin-right:0}
+.heat-panel details{font-size:12px;color:var(--quiet)}
+.heat-panel summary{padding:5px 0;cursor:pointer}
+.heat-strip{height:8px;border-radius:6px;margin:4px 0 8px}
+#heat-stops>div{padding:3px 0}
+#heat-stops input[type=number]{min-width:0;flex:1}
+#heat-stops button{padding-inline:6px}
+#heat-add{font-size:12px;color:var(--quiet);margin-top:4px}

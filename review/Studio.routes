@@ -1,0 +1,5 @@
+@outside not remote_ip 127.0.0.1 {$STUDIO_NET}
+respond @outside 403
+@team path /login/* /platform/* /projects/* /logout/* /password/* /manage/* /portal.css /projects.js /team/*
+reverse_proxy @team 127.0.0.1:{$TEAM_PORT}
+reverse_proxy 127.0.0.1:{$TRIAL_PORT}

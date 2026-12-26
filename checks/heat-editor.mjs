@@ -1,0 +1,163 @@
+import {spawnSync} from 'node:child_process'
+import {writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {base,frames,monitor,out,ready,result,shot,workspace,input} from './browser.mjs'
+
+function python(task,...args){
+  const r=spawnSync(process.env.PYTHON||'.venv/Scripts/python.exe',['-X','utf8','-m','checks.'+task,...args],{encoding:'utf-8'})
+  assert.equal(r.status,0,r.stderr)
+  return r.stdout.trim()
+}
+const csv=python('heat_points')
+const pts=csv.split(/\r?\n/).slice(1).map(s=>s.split(',').map(Number))
+const browser=await chromium.launch({channel:'chrome'})
+try{
+for(const backend of process.env.BACKEND?[process.env.BACKEND]:['webgpu','webgl2']){
+  const dir=await out((process.env.RUN||'heat-editor')+'/'+backend)
+  await writeFile(dir+'/monuments.csv',csv)
+  const p=await browser.newPage({viewport:{width:1440,height:900},locale:'zh-CN'})
+  p.setDefaultTimeout(14000)
+  const {network,issues}=monitor(p)
+  const report={backend,chrome:browser.version(),issues,network}
+  const id=k=>p.locator('#'+k)
+  const click=async(...ks)=>{for(const k of ks)await id(k).click();await frames(p)}
+  const field=(k,v)=>input(p,'#'+k,v)
+  const fill=(k,v)=>id(k).fill(String(v))
+  const grab=name=>shot(p,dir,name)
+  const save=async method=>{
+    const request=p.waitForResponse(r=>r.request().method()===method&&r.url().includes('/scenes'))
+    await click('save')
+    const r=await request
+    assert.equal(r.status(),method==='POST'?201:200,(await r.text()).slice(0,200))
+    const doc=(await r.json()).document
+    assert.deepEqual(doc,r.request().postDataJSON())
+    return doc
+  }
+  try{
+    const capture=p.waitForResponse(r=>r.url()===base+'/api/workspaces')
+    await workspace(p,'empty',backend)
+    const {project}=await (await capture).json()
+    python('map_registry',project,'--vectors')
+    await p.goto(base+'/?empty&backend='+backend)
+    await ready(p)
+    await click('assets','createMap')
+    await id('mapSource').selectOption({label:'GEOJSON　下城 · 街区'})
+    await p.waitForFunction(()=>/247 个要素/.test(document.querySelector('#mapSummary').textContent))
+    await fill('map-longitude',-74.008)
+    await fill('map-latitude',40.7085)
+    await fill('map-height',0)
+    await fill('vHeight',-1)
+    await fill('vColor','#354857')
+    await click('applyMap')
+    await p.waitForFunction(()=>!document.querySelector('#mapDialog[open]'))
+    await p.keyboard.press('Shift+a')
+    await click('add-heatmap')
+    await fill('shapeName','下城 · 纪念物密度')
+    await click('shapeImport')
+    await fill('pathCoords','1,2,3\n4,,5')
+    const replace=p.getByRole('button',{name:'替换',exact:true})
+    await replace.click()
+    assert.equal(await id('pathCoords').inputValue(),'1,2,3\n4,,5')
+    assert.match(await p.locator('dialog[open] output').innerText(),/第 2 行/)
+    await id('pointFile').setInputFiles(dir+'/monuments.csv')
+    await p.waitForFunction(()=>document.querySelector('#pathCoords').value.startsWith('X,Z,'))
+    await replace.click()
+    const expectCount=async n=>{
+      await frames(p)
+      assert.equal(await id('heat-count').innerText(),n+' 点',await id('shapeIssue').innerText())
+    }
+    await expectCount(pts.length)
+    await field('heat-base',.75)
+    await field('heat-radius',180)
+    await field('heat-height',125)
+    await field('heat-high',10)
+    await field('heat-opacity',93)
+    await field('heat-weight',2.5)
+    await click('heat-fit')
+    await grab('points')
+    const b=await p.locator('canvas').first().boundingBox()
+    await p.mouse.click(b.x+b.width*.5,b.y+b.height*.6)
+    await expectCount(pts.length+1)
+    assert((await id('heat-data').inputValue()).endsWith(', 2.5'))
+    await click('shapeUndo')
+    await expectCount(pts.length)
+    await field('heat-high',0)
+    await click('applyShape')
+    assert.match(await id('shapeIssue').innerText(),/上限/)
+    assert.equal(await id('heat-high').inputValue(),'0')
+    await field('heat-high',10)
+    const stopInputs=p.locator('#heat-stops input[type=color]')
+    await stopInputs.first().fill('#244885')
+    await click('heat-add')
+    assert.equal(await stopInputs.count(),5)
+    await p.getByRole('button',{name:'移除色标 3'}).click()
+    assert.equal(await stopInputs.count(),4)
+    await p.getByLabel('色标 2 位置').fill('47.5')
+    await stopInputs.nth(1).fill('#22cbca')
+    await click('heat-wire')
+    await grab('wire')
+    await click('heat-wire','applyShape')
+    if(await id('shapeIssue').isVisible())throw Error(await id('shapeIssue').innerText())
+    await click('focusShape')
+    const first=report.first=await save('POST')
+    const [s]=first.shapes
+    assert.equal(s.kind,'heatmap')
+    assert.deepEqual(s.range,[0,10])
+    assert.deepEqual(s.points,pts.map(([x,z])=>[x,.75,z]))
+    assert.deepEqual(s.weights,pts.map(()=>1))
+    assert.equal(s.gradient[0].color,'#244885')
+    assert.deepEqual(s.gradient[1],{at:.475,color:'#22cbca'})
+    assert.deepEqual([s.height,s.radius,s.opacity,s.wireframe],[125,180,.93,false])
+    assert.deepEqual(first.spatial.origin,{longitude:-74.008,latitude:40.7085,height:0})
+    await grab('applied')
+    await p.reload()
+    await ready(p)
+    const pick=()=>p.locator('.tree-label').filter({hasText:'下城 · 纪念物密度'}).click()
+    await pick()
+    await click('editShape')
+    await expectCount(pts.length)
+    await grab('reopened')
+    await field('heat-height',0)
+    const raw=await id('heat-data').inputValue()
+    const rows=raw.split('\n')
+    rows[2]=rows[2].replace(/, 1$/,', 3.75')
+    await fill('heat-data',rows.join('\n'))
+    await click('applyShape')
+    await grab('flat')
+    await click('undo')
+    await pick()
+    await click('editShape')
+    assert.equal(await id('heat-height').inputValue(),'125')
+    assert.equal(await id('heat-data').inputValue(),raw)
+    await click('cancelShape','redo')
+    const second=report.second=await save('PUT')
+    const weights=s.weights.slice()
+    weights[2]=3.75
+    assert.deepEqual(second.shapes,[{...s,weights,height:0}])
+    await pick()
+    await click('deleteShape','undo','preview')
+    await ready(p,'preview')
+    await grab('preview')
+    const bounds=await p.locator('canvas').first().boundingBox()
+    for(const [x,y] of [[.4,.58],[.3,.55],[.42,.52],[.55,.43],[.62,.46],[.4,.55],[.58,.4],[.3,.6],[.54,.45]]){
+      await p.mouse.click(bounds.x+bounds.width*x,bounds.y+bounds.height*y)
+      await frames(p)
+      if((await id('pickHint').textContent()).includes('加权密度'))break
+    }
+    report.hit=await id('pickHint').innerText()
+    await grab('pick')
+    assert.match(report.hit,/加权密度/)
+    assert.deepEqual(issues.filter(m=>!m.includes('powerPreference')),[])
+    console.log(backend,report.hit,pts.length)
+  }catch(e){
+    report.failure=String(e.stack)
+    await grab('failed').catch(()=>{})
+    console.error(report.failure,issues)
+    process.exitCode=1
+  }finally{
+    await result(dir,report)
+    await p.close()
+  }
+}
+}finally{await browser.close()}

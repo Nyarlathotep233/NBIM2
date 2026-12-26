@@ -1,0 +1,28 @@
+:host{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:13px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;user-select:none}
+:host([hidden]),[hidden]{display:none!important}
+div{position:absolute;top:0;left:0}
+button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5em;width:max-content;min-width:22px;min-height:26px;max-width:min(440px,70vw);border:1px solid #ffffff32;border-radius:.46em;padding:.38em .72em;box-shadow:0 2px 6px #07172032,0 6px 20px #07172033;user-select:none;pointer-events:auto;font:inherit;cursor:pointer;touch-action:none}
+b{display:flex;flex:none}
+svg{width:1.15em;height:1.15em}
+span,strong{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;text-align:start}
+strong{font-weight:550;font-variant-numeric:tabular-nums}
+span{font-weight:550}
+span:has(+strong:not(:empty)){font-size:.9em;opacity:.78;font-weight:400}
+b:empty,span:empty,strong:empty{display:none}
+i{position:absolute;top:0;left:0;transform-origin:0 50%;background:currentColor;box-shadow:0 1px 3px #07172066}
+i:before{content:"";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:currentColor;border:1.5px solid #fff;box-shadow:0 1px 5px #07172066}
+div:is(.selected,:hover,:focus-within){z-index:1}
+button:is(:hover,:focus-visible),.selected button{outline:2px solid #72dfce;outline-offset:2px}
+.selected button{cursor:grab}
+.drag button{cursor:grabbing}
+button.custom{background:transparent!important;box-shadow:none;border:0;border-radius:0;padding:0;min-width:0;min-height:0;max-width:none}
+button.custom :not(img){display:none}
+button.custom img{display:block;pointer-events:none}
+dialog{box-sizing:border-box;pointer-events:auto;color:#edf5fa;width:min(760px,92vw);max-height:92vh;background:#151b23;padding:0 12px 12px;border-radius:12px;border:1px solid #394651;box-shadow:0 18px 64px #05090e66}
+dialog::backdrop{background:#050c1580}
+dialog header{display:flex;align-items:center;padding:8px 0 8px 6px;gap:16px}
+dialog span{font-size:14px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+dialog button{position:static;transform:none;padding:8px;background:transparent;color:inherit;border:0;box-shadow:none}
+dialog button:hover{background:#25333f}
+dialog video{display:block;width:100%;max-height:calc(90vh - 90px);border-radius:6px;background:#030508}
+dialog output:not(:empty){display:block;color:#f4c99d;margin:12px 6px 4px}

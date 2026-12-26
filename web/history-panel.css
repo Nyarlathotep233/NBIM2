@@ -1,0 +1,19 @@
+#openHistory{padding:0 2px;margin-left:-6px;color:var(--quiet)}
+#openHistory[aria-expanded=true]{color:var(--accent);background:#253b41}
+#historyPanel{position:fixed;inset:auto;margin:0;padding:0;width:min(322px,calc(100vw - 16px));max-height:calc(100dvh - 64px);background:var(--panel);color:var(--ink);border:1px solid #414c5b;box-shadow:0 16px 36px #03081366;border-radius:10px}
+#historyPanel:popover-open{display:flex;flex-direction:column}
+#historyPanel header{padding:7px 8px 7px 14px;border-bottom:1px solid var(--edge)}
+#historyPanel header svg,#historyPanel header small{color:var(--quiet)}
+#historyPanel header small{font-size:12px;margin-left:3px}
+#historySteps{overflow:auto;max-height:min(420px,60dvh);overscroll-behavior:contain;padding:6px;scroll-padding-block:6px}
+#historySteps button{justify-content:start;width:100%;padding-inline:7px;gap:10px;text-align:left;min-height:34px}
+#historySteps button small{min-width:22px;font-size:11px;color:var(--quiet)}
+#historySteps button em{margin-left:auto;white-space:nowrap;font:11px system-ui;color:#89dccc}
+#historySteps .future:not(:hover,:focus-visible){color:#8797a9}
+#historySteps [aria-current]{color:#adf7eb;background:#213d3e}
+#historySteps [aria-current] small{color:var(--accent)}
+#historyPanel footer{padding:6px 8px;border-top:1px solid var(--edge)}
+#historyPanel footer div{width:100%;gap:4px;padding-left:5px;color:#ffcf9f;font-size:12px}
+#historyPanel footer button{font-size:12px;padding-inline:8px}
+#historyPanel #clearHistory:not(:hover){color:var(--quiet)}
+@media(max-width:880px){#openHistory{margin-left:-3px}}

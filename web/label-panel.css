@@ -1,0 +1,22 @@
+.tag-fields{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);padding:0 16px 14px;font-size:12px;color:var(--quiet)}
+.tag-fields label,.tag-pair{display:flex;align-items:center;gap:8px;min-width:0}
+.tag-fields label{white-space:nowrap}
+.tag-fields>label{justify-content:space-between}
+.tag-pair>*{flex:1 1 0;min-width:0}
+.tag-fields input,.tag-fields select{height:30px;width:68%;min-width:0;padding:0 8px;border-radius:5px;border:1px solid var(--edge);color:var(--ink);background:var(--input);font:inherit;font-variant-numeric:tabular-nums}
+.tag-fields input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;margin:5px 0}
+.tag-fields input[type=color]{cursor:pointer;padding:1px 4px}
+.tag-fields input[type=number]{flex:1;width:0}
+.tag-fields input[aria-invalid]{border-color:#f08673}
+.tag-pair label{gap:5px}
+.tag-triple{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tag-triple label{display:grid;grid-template-columns:minmax(0,1fr) 8px;gap:4px;font-size:11px}
+.tag-triple input[type=number]{grid-column:1/2;width:100%;padding:0 4px}
+.tag-pair input[type=color]{flex:1}
+.tag-fields small{width:14px;font-size:11px}
+.tag-fields output:empty{display:none}
+.tag-fields output{color:#ffb3a1;line-height:1.6}
+#tag-target{justify-content:flex-start;font-size:11px;color:var(--accent)}
+#tag-unlink{color:var(--quiet)}
+#tag-unlink:hover{color:var(--ink)}
+#tag-manage,#tag-video,#shapeVideo,#spriteImage{overflow-wrap:anywhere;white-space:normal;line-height:1.6;min-height:30px;height:auto}

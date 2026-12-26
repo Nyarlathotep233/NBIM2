@@ -1,0 +1,23 @@
+:host{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:13px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;color:#f8fbff;user-select:none}
+[hidden]{display:none!important}
+button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:32px;border:1px solid transparent;border-radius:6px;padding:0 9px;background:none;color:inherit;font:inherit;white-space:nowrap;cursor:pointer;pointer-events:auto}
+button:focus-visible{outline:2px solid #59f6df;outline-offset:1px}
+button:hover{background:#35424f}
+.pins button{position:absolute;top:0;left:0;width:32px;padding:0;border-radius:50%;background:#15242df5;color:#8dffeb;border-color:#f2fffc;box-shadow:0 2px 8px #07172066,0 0 0 4px #12393848}
+.pins button:where(.selected,:hover,:focus-visible){z-index:1;background:#5ee3c9;color:#092925;box-shadow:0 2px 10px #07172080,0 0 0 5px #5ee3c946}
+.pins span{display:none;position:absolute;bottom:calc(100% + 8px);max-width:184px;overflow:hidden;text-overflow:ellipsis;border-radius:5px;background:#14212fef;color:#f8fbff;padding:4px 9px;font-size:12px;pointer-events:none}
+.pins button:is(.selected,:hover,:focus-visible) span{display:block}
+.photo{position:absolute;inset:0;touch-action:none;pointer-events:auto;cursor:grab;outline:none}
+.photo:active{cursor:grabbing}
+.bar{display:flex;align-items:center;gap:3px;position:absolute;border:1px solid #d8e8ff2e;box-shadow:0 3px 12px #08101826;border-radius:10px;padding:4px;background:#111922ed;cursor:auto}
+.title{left:16px;top:16px;max-width:calc(100% - 42px)}
+.title strong{display:block;border-left:1px solid #415157;padding:0 10px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lens{left:50%;bottom:20px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.lens span{min-width:45px;text-align:center}
+.status{left:50%;top:50%;transform:translate(-50%,-50%);padding-left:14px;gap:10px;max-width:85%;pointer-events:auto}
+.status span{overflow-wrap:anywhere}
+.status button{color:#78f3da;flex-shrink:0}
+#setView{color:#79f0d7}
+#home{margin-left:4px}
+#home:before{content:"";height:15px;width:1px;background:#415157;margin-left:-14px;margin-right:4px}
+@media(max-width:380px){#setView{gap:0;font-size:0}.lens button{padding:0 7px}}

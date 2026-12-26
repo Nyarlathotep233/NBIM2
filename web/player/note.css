@@ -1,0 +1,6 @@
+.scene-note{position:absolute;pointer-events:none;left:0;top:0}
+.scene-note>span{position:absolute;width:16px;height:16px;top:-8px;left:-8px;background:var(--marker);border:2px solid white;border-radius:50%;box-shadow:0 1px 6px #17233077}
+:is(.bench,.player) .scene-note>div{position:absolute;pointer-events:auto;bottom:15px;left:12px;border-left:3px solid var(--marker);display:flex;align-items:flex-start;width:max-content;max-width:min(260px,40vw);overflow:hidden}
+.scene-note>div span{max-height:24vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 2px 8px 12px}
+.scene-note.flip-x>div{left:auto;right:12px}
+.scene-note.flip-y>div{bottom:auto;top:15px}

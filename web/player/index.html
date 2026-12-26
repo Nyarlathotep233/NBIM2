@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>NBIM2 · 场景浏览</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./player.css">
+<link rel="stylesheet" href="./note.css">
+<script type="module" src="./sdk/player.js"></script>
+</head>
+<body class="player">
+<main aria-label="场景"><canvas aria-label="三维视口"></canvas></main>
+<div id="sheet" hidden></div>
+<header>
+  <div class="glass" id="brand"><span>NBIM<b>2</b></span><h1 hidden></h1></div>
+  <select aria-label="渲染后端" class="glass" id="engine">
+    <option value="webgpu">WebGPU</option><option value="webgl2">WebGL2</option>
+  </select>
+</header>
+<output class="glass" id="loading">请通过静态网站打开浏览包</output>
+<aside class="glass" id="fault" role="alert" hidden><span></span><button aria-label="关闭错误"></button></aside>
+<footer hidden>
+  <output class="glass" id="signal" hidden></output>
+  <div class="glass" id="pick" hidden>
+    <div><strong></strong><small></small></div>
+    <button id="locate" aria-label="聚焦所选"></button>
+    <button id="deselect" aria-label="取消选择"></button>
+  </div>
+  <nav class="glass" aria-label="浏览工具">
+    <button id="home" aria-label="主视图"></button><button id="fit" aria-label="适应全场景"></button>
+    <button id="volumes" aria-label="空间与开孔" aria-pressed="false" hidden></button>
+    <select id="views" aria-label="视点与批注" hidden></select>
+    <select id="sets" aria-label="选择集" hidden></select>
+    <select id="sheets" aria-label="图纸联查" hidden></select>
+    <span id="animation" hidden>
+      <select id="motions" aria-label="动画"></select>
+      <button id="play" aria-label="播放"></button><button id="stop" aria-label="停止并还原"></button>
+    </span>
+  </nav>
+</footer>
+</body>
+</html>

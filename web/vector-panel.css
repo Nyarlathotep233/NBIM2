@@ -1,0 +1,35 @@
+#vectorPanel{margin-top:10px;padding-top:12px;border-top:1px solid var(--edge)}
+#mapDialog #vectorPanel input[type=color]{padding:3px;cursor:pointer;min-width:0}
+#mapDialog #vectorPanel input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}
+#mapDialog .vector-flags{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0 11px}
+#mapDialog .vector-flags label{flex-direction:row;align-items:center;color:var(--ink);cursor:pointer;gap:6px}
+#mapDialog .vector-flags input{width:14px;height:14px;padding:0;margin:0;accent-color:var(--accent)}
+#vPalette{margin-top:14px;font-size:12px;color:var(--quiet)}
+#vPalette summary{cursor:pointer}
+#vPalette[open] summary{color:var(--accent)}
+#vPalette .inline{margin-top:8px}
+#vPalette select{min-width:0;flex:1;height:30px;background:var(--input);color:var(--ink);border:1px solid var(--edge);padding:0 6px;border-radius:4px}
+#vPalette #vAdd{margin-top:6px;color:var(--accent)}
+#vDomain:not(:empty){display:block;line-height:1.6;margin-top:8px}
+#vColors input{height:30px;width:48px;border:1px solid var(--edge);background:var(--input);border-radius:5px}
+#vColors input[type=number]{flex:1;min-width:0;color:var(--ink);padding:0 7px}
+#vColors button{padding:0;width:26px}
+#mapCentre{font-size:12px;color:var(--accent);min-height:25px}
+#vectorCard{min-width:0;display:flex;flex-direction:column;overflow:hidden;font-size:12px}
+.stage #vectorCard{position:absolute;bottom:16px;left:16px;width:min(328px,100% - 32px);max-height:48%}
+#inspect #vectorCard .inline{padding-block:14px}
+#inspect #vectorCard dl{row-gap:12px;padding-block:18px}
+#inspect #vectorCard .vector-location{line-height:21px;font-variant-numeric:tabular-nums}
+#vectorCard .vector-location span{display:inline-block;margin-right:12px}
+#inspect #vectorCard dl span{color:var(--quiet)}
+#vectorCard .inline{padding:8px 8px 8px 14px;flex:none;min-width:0}
+#vectorCard .inline b{font-weight:550;font-size:13px}
+#vectorCard button{width:24px;min-height:24px;padding:0}
+#vectorCard #featureIndex{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;color:var(--accent)}
+#vectorCard dl{min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 12px;padding:10px 14px;margin:0;border-top:1px solid #ffffff16;user-select:text;overflow-wrap:anywhere}
+#vectorCard dl:empty{display:none}
+#vectorCard dt{color:#a9bbcb}
+#vectorCard dd{margin:0}
+#vectorCard dt.source-level{grid-column:1/-1;font-weight:550;color:var(--accent)}
+#vectorCard dt.source-level:not(:first-child){margin-top:4px;padding-top:8px;border-top:1px solid var(--edge)}
+#vectorCard .vector-location{color:#99b0c3;font-size:11px;line-height:18px;background:#080e1636;padding:7px 14px;user-select:text}

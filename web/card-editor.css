@@ -1,0 +1,21 @@
+.bench #tagEditor{width:min(830px,96vw);max-height:94dvh}
+#tagEditor[open]{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#tagEditor h3{font-size:16px}
+#tagEditor .inline{gap:8px}
+#tagEditor .inline>svg{color:var(--accent)}
+.designer{display:grid;gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr);min-height:0}
+.card-code,.card-options,.card-size{display:grid;gap:12px;min-width:0}
+.card-code{grid-template-rows:1fr 2fr}
+.card-options{grid-template-rows:auto auto auto 1fr auto}
+.card-size{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tagEditor label{display:grid;gap:7px;grid-template-rows:auto 1fr;min-width:0;color:#b5c3d1;font-size:12px}
+#tagEditor :is(input,select,textarea){color:var(--ink);background:var(--input);border:1px solid #364353;border-radius:5px;padding:0 10px;height:32px;min-width:0;width:100%;font:13px system-ui}
+#tagEditor textarea{height:100%;padding:10px 12px;font:13px/1.6 Consolas,monospace;tab-size:2;resize:none;min-height:92px}
+#tagEditor .insert{color:var(--quiet);font-size:12px}
+#tagEditor .insert button{background:#26343d;color:var(--accent);font-size:12px}
+#tagEditor .insert button:hover{background:#31484e}
+#tagEditor output{color:#ffb39d;line-height:1.5;font-size:12px}
+.card-preview{display:grid;overflow:auto;min-height:140px;height:100%;border:1px solid var(--edge);border-radius:6px;background:repeating-conic-gradient(#303c46 0% 25%,#384450 25% 50%) 50% / 18px 18px}
+.card-preview img{margin:auto}
+@media(min-width:671px){.designer{height:min(475px,65dvh)}}
+@media(max-width:670px){.designer{grid-template-columns:minmax(0,1fr);height:66dvh;overflow:auto}.card-code{height:380px}.card-preview{height:160px}}

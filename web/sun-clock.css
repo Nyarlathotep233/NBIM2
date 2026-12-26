@@ -1,0 +1,17 @@
+.air-sun-heading button{margin-left:auto;min-width:0;max-width:78%;font-size:12px;color:var(--accent);background:var(--input)}
+.air-sun-heading svg{flex:none}
+.bench #sunClock{margin:auto 12px auto auto;width:min(318px,100% - 24px);padding:16px;max-height:calc(100dvh - 24px);font-size:13px;box-shadow:0 15px 45px #03091070}
+#sunClock::backdrop{background:#090e1412}
+#sunClock form{display:grid;gap:10px}
+#sunClock .clock-label{font-size:12px;color:var(--quiet);margin-top:4px}
+#sunClock .clock-label button{font-size:12px;color:var(--accent);min-height:24px;padding:0 4px}
+#sunClock .clock-row{display:grid;grid-template-columns:1.21fr 1fr;gap:9px}
+#sunClock label{display:grid;min-width:0;gap:5px;color:var(--quiet);font-size:12px}
+#sunClock input{background:var(--input);border:1px solid var(--edge);color:var(--ink);min-width:0;width:100%;padding:6px 7px;border-radius:5px;color-scheme:dark;font-size:13px;font-variant-numeric:tabular-nums}
+#clockDial{border:1px solid var(--edge);border-radius:7px;background:linear-gradient(#163343,#19242f 42%,#111821 42%);margin-top:3px;padding:0 9px 6px;color:var(--accent)}
+#clockDial svg{display:block;overflow:visible;width:100%;height:88px}
+#clockDial div{display:flex;justify-content:space-between;font-size:11px;color:var(--quiet)}
+#sunClock #clockSlide{display:block;cursor:pointer;accent-color:var(--accent);margin:-2px -6px 4px;padding:0;width:calc(100% + 12px);height:14px}
+#clockPosition{font-size:12px;min-height:18px;font-variant-numeric:tabular-nums}
+#clockIssue:empty{display:none}
+#clockIssue{color:#ffba8f}

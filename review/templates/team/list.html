@@ -1,0 +1,58 @@
+{% extends "team/base.html" %}
+{% block content %}
+{% if tenant %}
+  <nav class="tabs" aria-label="组织管理">
+    {% if user.is_superuser %}<a href="/manage/tenants/">全部租户</a><span>/</span>{% endif %}
+    <strong>{{ tenant.name }}</strong>
+    {% for key, label in tabs %}<a href="{{ base }}{{ key }}/" {% if key == section %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+{% endif %}
+<div class="heading">
+  <h1>{{ title }} <small>{{ rows.paginator.count }}</small></h1>
+  <form class="filters">
+    <input type="search" aria-label="搜索{{ title }}" placeholder="搜索{{ title }}" name="q" value="{{ q }}">
+    <button>搜索</button>
+    {% if can_add %}<a class="primary" href="{{ listing }}new/">新增{{ title }}</a>{% endif %}
+  </form>
+</div>
+{% if rows %}
+<div class="records">
+{% for row in rows %}
+  <article>
+  {% if section == "tenants" %}
+    <div><strong>{{ row.name }}</strong><div>{{ row.remark|default_if_none:"" }}</div></div>
+    <span>{{ row.active|yesno:"启用,停用" }}</span>
+    <div><a href="{{ row.pk }}/">编辑</a><a href="/manage/{{ row.pk }}/companies/">管理组织</a></div>
+  {% elif section == "access" %}
+    <div>
+      <strong>{{ row.subject_name }}</strong>
+      {% if row.subject_id == row.actor_id %}<span class="self">本人</span>{% endif %}
+      {% if row.project_id %}<div>{{ row.project_name }} · {{ row.project_id|stringformat:"s"|slice:":8" }}</div>{% endif %}
+      <div>操作人：{{ row.actor_name }}{% if user.is_superuser %} · #{{ row.actor_id }}{% endif %}</div>
+    </div>
+    <div>{{ row.action }}
+      {% if row.before or row.after %}<div>{{ row.before|default:"无" }} → <strong>{{ row.after|default:"无" }}</strong></div>{% endif %}
+    </div>
+    <time class="event-date" datetime="{{ row.created|date:'c' }}">{{ row.created|date:"Y-m-d H:i:s T" }}</time>
+  {% elif section == "logins" %}
+    <strong>{{ row.user.account }}</strong>
+    <time datetime="{{ row.created|date:'c' }}">{{ row.created|date:"Y-m-d H:i:s T" }}</time>
+  {% elif section == "accounts" %}
+    <div><strong>{{ row }}</strong><div>{{ row.user.is_active|yesno:"启用,停用" }}</div></div>
+    <span>{{ row.is_admin|yesno:"租户管理员,普通用户" }}</span>
+    <div><a href="{{ row.pk }}/">编辑</a><a href="{{ row.pk }}/reset/">重设密码</a></div>
+  {% elif section == "members" %}
+    <div><strong>{{ row.user.account }}</strong><div>{{ row.project.company.name }} / {{ row.project.name }} · {{ row.project.pk|stringformat:"s"|slice:":8" }}</div></div>
+    <span>{{ row.edit|yesno:"编辑,浏览" }}</span>
+    <div><a href="{{ row.pk }}/">修改权限</a><a href="{{ row.pk }}/remove/">移出</a></div>
+  {% else %}
+    <div><strong>{{ row.name }}</strong><div>{{ row.address }}</div></div>
+    {% if section == "projects" %}<div>{{ row.company.name }} / {{ row.get_status_display }}<div>#{{ row.pk|stringformat:"s"|slice:":8" }}</div></div>
+    {% else %}<span>{{ row.get_industry_display|default_if_none:"" }}　{{ row.scale }}</span>{% endif %}
+    <div><a href="{{ row.pk }}/">编辑</a></div>
+  {% endif %}
+  </article>
+{% endfor %}
+</div>
+{% else %}<p>{% if q %}未找到匹配项{% else %}暂无{{ title }}{% endif %}</p>{% endif %}
+{% endblock %}

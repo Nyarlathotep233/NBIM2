@@ -1,0 +1,28 @@
+.bench #sliceControl.section-panel{display:block;padding:5px;width:min(366px,calc(100% - 14px));z-index:1}
+.section-actions,.section-params,.cut-cell{display:flex;align-items:center;gap:2px}
+.section-actions button{width:28px;padding:0}
+.section-actions select{min-height:30px;padding:0 3px 0 6px;color:#eef5fe;background:#263341;border-color:#495663}
+.section-actions #cutTargets{width:auto;gap:4px;padding-inline:6px;font-size:12px}
+.section-params{padding:4px 5px 0;gap:5px;color:#b9c6d6}
+.section-basis{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 5px 0;color:#b2c3d4;font-size:11px}
+.bench #cutLevel{color:var(--accent);background:#24403f;font-size:12px;min-height:24px;padding-inline:8px}
+.bench #cutLevel:hover{background:#30524f}
+#cutBasis{min-width:0;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#cutLabel{flex:none;margin-right:3px}
+#cutUnit{text-align:center;width:12px;flex:none}
+.bench #sliceControl .cut-cell{padding:0 6px 0 7px;gap:5px;min-width:0;background:#26313e;border:1px solid #425262;border-radius:4px;font-size:11px}
+.bench #sliceControl .cut-cell:focus-within{border-color:var(--accent)}
+.bench #sliceControl .cut-cell:has([aria-invalid="true"]){border-color:#ec8879}
+.bench #sliceControl .cut-cell input{width:100%;min-width:0;height:26px;font-size:12px;padding:0;text-align:right;color:#e8f0f7;outline:none;border:none;background:none;appearance:textfield}
+.cut-cell input::-webkit-inner-spin-button{appearance:none}
+.bench .section-params #sliceY{flex:1;width:auto;min-width:50px;margin-right:6px}
+.section-params #sliceY:not([hidden])~.cut-cell{width:108px}
+.bench #cutList{position:absolute;left:0;top:100%;margin-top:4px;max-height:min(40dvh,220px);overflow:auto;padding:6px;min-width:160px;max-width:100%}
+.bench #cutList label{display:flex;align-items:center;padding:6px;gap:7px;cursor:pointer;border-radius:4px}
+#cutList label:hover{background:#263441}
+.bench #sliceControl #cutList input{width:14px;flex:none}
+@media(max-width:390px){
+  .section-actions button{width:25px}
+  .section-actions #cutTargets{padding-inline:2px}
+  .section-actions #cutTargets svg{display:none}
+}

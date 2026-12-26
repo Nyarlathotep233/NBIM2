@@ -1,0 +1,33 @@
+#streamPanel{
+  inset:auto 12px 38px auto;margin:0;width:min(316px,calc(100vw - 24px));max-height:calc(100dvh - 50px);
+  padding:10px 15px 14px;color:var(--ink);border:1px solid #414c59;background:var(--panel);
+  border-radius:10px;box-shadow:0 10px 38px #0006;font-size:13px;
+}
+#streamPanel header{margin-bottom:9px}
+#streamPanel header>svg{color:var(--accent)}
+#framePin{gap:5px;font-size:12px}
+#framePin[aria-pressed=true]{color:var(--accent);background:#213d3e}
+#frameMeter{min-width:53px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ .foot:has(#frameMeter:not([hidden])) #count,.foot:has(#saveReceipt:not([hidden])) #frameMeter{display:none}
+}
+#streamPanel .render-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px;padding:10px 0;border-radius:6px;background:var(--raised);text-align:center;color:var(--quiet);font-size:12px}
+#streamPanel .render-stats b{display:block;font-size:14px;font-weight:500;margin-top:3px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#streamPanel .render-stats span:not(:nth-child(3n+1)){border-left:1px solid #3a434f}
+#streamPanel fieldset{border:0;padding:8px 0 0;margin:15px 0;min-width:0}
+#streamPanel legend{font-weight:600;padding:0}
+#streamPanel label{display:flex;align-items:center;justify-content:space-between;margin:0}
+#streamPanel label+label{margin-top:7px}
+#streamPanel label :is(input[type=number],select){width:53%;margin:0}
+#streamPanel .component-tint{margin-top:14px;gap:9px;cursor:pointer}
+#streamPanel .component-tint input{padding:0;width:26px;height:24px;margin-left:auto;cursor:pointer}
+#streamPanel .component-tint output{width:calc(53% - 35px);font:12px Consolas,monospace;color:var(--quiet)}
+#streamPanel label.release{justify-content:start;gap:7px;min-height:26px;cursor:pointer}
+#streamPanel input[type=checkbox]{accent-color:var(--accent);margin:0}
+#streamStats,#streamPressure{font-size:12px;color:var(--quiet);margin-top:6px;line-height:1.6}
+#streamPressure{color:#edb96a}
+#streamPanel>.inline:last-child{padding-top:12px;border-top:1px solid var(--edge)}
+#streamReset{margin-left:-8px;color:var(--quiet)}
+.foot #backend.pressure:before{background:#edb96a;box-shadow:none}
+.foot #backend.pressure:after{content:"缓存已满";color:#edb96a;font-size:12px}
+@media(max-width:540px){.foot #backend.pressure:after{content:"!"}}

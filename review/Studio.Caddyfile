@@ -1,0 +1,18 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		protocols h1 h2
+		listener_wrappers {
+			http_redirect
+			tls
+		}
+	}
+}
+
+https://{$NBIM2_PUBLIC_HOST}:{$STUDIO_PORT}, https://localhost:{$STUDIO_PORT}, https://127.0.0.1:{$STUDIO_PORT} {
+	bind 127.0.0.1 {$STUDIO_BIND}
+	tls .lab/tools/studio.pem .lab/tools/studio-key.pem
+	import Studio.routes
+}

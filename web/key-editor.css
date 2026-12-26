@@ -1,0 +1,32 @@
+.bench #keyEditor{width:min(540px,95vw);font-size:13px}
+.bench #keyEditor.display-keys{width:min(646px,95vw)}
+#keyEditor form{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#keyEditor header{gap:12px}
+#keyEditor h3{white-space:nowrap}
+#keyEditor .key-batch{gap:6px;flex-wrap:wrap;font-size:12px;color:var(--quiet)}
+#keyEditor .key-batch label{margin-left:auto;gap:5px}
+#keyEditor button{font-size:13px;gap:5px;flex:none}
+#keyEditor .key-batch button{font-size:12px;background:#26313b;padding:0 9px}
+#keyEditor .key-batch button:hover{background:#35414c}
+#keyEditor #discardKeys{color:#f19a98}
+#keyEditor .frame-grid{border-radius:6px;border:1px solid var(--edge);max-height:44dvh;overflow:auto;scrollbar-width:thin;scroll-padding-top:34px}
+#keyEditor .frame-row{display:grid;grid-template-columns:20px 106px 110px minmax(0,1fr);gap:12px;padding:5px 12px;align-items:center;font-variant-numeric:tabular-nums;font-size:12px}
+#keyEditor.display-keys .frame-row{grid-template-columns:20px 106px 110px 94px minmax(0,1fr)}
+#keyEditor .frame-grid>.frame-row{position:sticky;top:0;height:34px;color:var(--quiet);background:#232c36}
+#keyEditor :is(input[type=number],select){background:var(--input);color:var(--ink);border-radius:5px;border:1px solid var(--edge);min-width:0;padding:6px;font:inherit}
+#keyEditor input[type=number]{appearance:textfield;text-align:right}
+#frameList input[type=color]{width:100%;min-width:0;background:var(--input);border:1px solid var(--edge);border-radius:5px;cursor:pointer}
+#keyEditor input::-webkit-inner-spin-button{appearance:none}
+#keyEditor input[type=checkbox]{accent-color:var(--accent);margin:0 auto}
+#keyEditor #keyStart{width:78px}
+#frameList .frame-row:has(:checked){background:#63dace0d}
+#keyEditor output{color:#ffb493;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:530px){
+  #keyEditor .frame-row{grid-template-columns:16px 1fr 1.15fr;gap:6px;padding:5px 7px}
+  #keyEditor.display-keys .frame-row{grid-template-columns:16px minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr)}
+  #keyEditor.display-keys .frame-row select{padding-inline:2px}
+  #frameList .frame-row input:nth-of-type(3){grid-column:2/-1}
+  #keyEditor .frame-row>span:last-child{display:none}
+  #keyEditor .key-batch{display:grid;grid-template-columns:1fr 1fr auto}
+  #keyEditor .key-batch label{grid-column:2/4}
+}

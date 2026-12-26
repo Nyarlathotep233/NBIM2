@@ -1,0 +1,25 @@
+.bench #tagManager{width:min(540px,96vw);padding:18px}
+#tagManager[open]{display:flex;flex-direction:column;gap:12px;max-height:90dvh}
+#tagManager .inline{gap:7px;flex-wrap:wrap}
+#tagManager h3{font-size:16px}
+#tagManager .inline:first-child>svg{color:var(--accent)}
+#tagManager .tag-search button{color:var(--quiet)}
+#tagManager .tag-search button:hover{color:var(--ink)}
+#tagManager input:is([type=search],[type=text]){background:var(--input);border:1px solid var(--edge);border-radius:5px;padding:0 10px;font:inherit;color:var(--ink);height:33px;min-width:0;flex:1}
+#tagManager input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);margin:0;cursor:pointer;flex:none}
+#tagManager label{display:flex;align-items:center;gap:9px;cursor:pointer;min-width:0;color:var(--ink)}
+#tagManager .bulk{padding-left:8px;gap:3px}
+#tagManager .bulk button{padding:4px 7px;font-size:12px}
+#tagManager .tag-list{background:var(--input);border:1px solid var(--edge);border-radius:6px;overflow:auto;min-height:54px;max-height:48dvh}
+#tagManager summary{background:#242e38;padding:0 12px 0 8px;display:flex;gap:9px;align-items:center;cursor:pointer;user-select:none;min-height:37px;color:var(--ink);font-weight:550}
+#tagManager summary:after{content:'';border:solid var(--quiet);border-width:0 1px 1px 0;transform:rotate(-45deg);width:6px;height:6px;flex:none}
+#tagManager [open]>summary:after{transform:rotate(45deg)}
+#tagManager summary small{margin-left:auto}
+#tagManager .item{padding:4px 6px 4px 24px;flex-wrap:nowrap;border-bottom:1px solid var(--edge);content-visibility:auto;contain-intrinsic-size:auto 39px}
+#tagManager .item label{flex:1}
+#tagManager .item:has(input:checked){background:#1e3637}
+#tagManager .item button{color:var(--quiet)}
+#tagManager small,#tagManager p{font-size:12px;color:var(--quiet);font-weight:400}
+#tagManager p{text-align:center}
+#tag-delete,#tagManager output{color:#ffad99}
+#tagManager .inline:last-child{flex-wrap:nowrap}

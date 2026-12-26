@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+:root{font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:#151b22;color:#d7e0ea;color-scheme:dark}
+body,h2{margin:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 305px;grid-template-rows:55px minmax(0,1fr);height:100dvh}
+header{grid-column:1/-1;padding:0 20px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #34424e}
+header b{color:#fff;font-size:17px}header b span,a{color:#70dfc8}
+header strong{font-weight:500}
+header a{margin-left:auto}
+section{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 36%,#b6c6d4,#8d9fae 76%,#7d8f9e)}
+main[data-status=empty] section{grid-column:1/-1;display:grid;place-items:center;background:#151b22}
+main[data-status=empty] :is(aside,canvas){display:none}
+#hostStart{width:min(340px,90%);padding:20px 24px 24px;background:#202932;border-radius:12px}
+#hostStart h2{padding:0}
+#hostStart select{margin-top:12px;width:100%;background:#11161c}
+
+canvas{display:block;width:100%;height:100%;outline:0}
+aside{padding:0 16px 20px;overflow:auto;scrollbar-width:thin;scrollbar-color:#405263 transparent}
+label,output,button,select,input{display:block}
+label{margin-bottom:10px;font-size:12px;color:#adbccc}
+select,input,button{border:1px solid #37414d;border-radius:6px;padding:6px 8px;height:34px;min-width:0;background:#202932;color:#e7ecf2;font:inherit;cursor:pointer}
+input[type=search]{cursor:text}
+aside select,aside input[type=search]{width:100%;text-overflow:ellipsis;margin-top:5px;background:#11161c}
+h2{font-size:14px;padding:18px 0 10px}
+h2:not(:first-child){border-top:1px solid #333d48;margin-top:20px}
+.row{display:flex;gap:6px;align-items:center;margin:10px 0}
+.row>*{flex:auto;font-size:12px}
+button:hover{background:#2e3d49}
+#locate,#apply{background:#62e1ca;color:#102821;border:0}
+#result{overflow-wrap:anywhere;white-space:pre-line;color:#b8c7d9;font:12px/1.8 Consolas,monospace}
+#close{margin-top:18px}
+#portTool{display:flex;align-items:center;gap:7px;margin:10px 0;cursor:pointer}
+#portTool[hidden]{display:none}
+#portTool input{margin:0;accent-color:#ffb366;width:14px;height:14px}
+#neighborCount{color:#ffbc7f;margin-left:auto}
+#binding button{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#binding>button{margin-top:6px;width:100%;text-align:left}
+#binding .row>button:last-child{flex:none}
+#error:not([hidden]){position:absolute;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:7px;background:#552c2e}
+[hidden]{display:none}
+@media(max-height:790px){h2{padding:10px 0 6px}h2:not(:first-child){margin-top:10px}#close{margin-top:10px}#result{line-height:1.55}.row{margin:7px 0}}
+@media(max-width:780px){main{grid-template-columns:1fr;grid-template-rows:52px 52dvh minmax(0,1fr)}header{padding:0 9px;gap:8px}header strong{display:none}header a{white-space:nowrap}}

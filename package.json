@@ -1,0 +1,40 @@
+{
+  "name": "nbim2",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "sdk": "vite build --config vite.sdk.ts"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.40.0",
+    "@babylonjs/loaders": "9.40.0",
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@gltf-transform/core": "4.5.1",
+    "@h00w/basis-universal-transcoder": "2.1.0",
+    "@tmcw/togeojson": "7.1.4",
+    "3d-tiles-renderer": "0.5.5",
+    "animation-timeline-js": "2.3.5",
+    "dompurify": "3.5.1",
+    "echarts": "6.1.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "js-sha256": "0.11.1",
+    "lucide": "1.93.0",
+    "point-in-polygon-hao": "1.2.4",
+    "suncalc": "2.1.4",
+    "three": "0.187.0",
+    "three-bvh-csg": "0.0.19",
+    "three-mesh-bvh": "0.10.1",
+    "three.quarks": "0.18.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "7946.0.16",
+    "@types/three": "0.187.0",
+    "@webgpu/types": "0.1.74",
+    "playwright": "1.66.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  }
+}

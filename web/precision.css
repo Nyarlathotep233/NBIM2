@@ -1,0 +1,23 @@
+#pickHint:has(#precision){display:flex;align-items:center;gap:10px;padding:3px 4px 3px 12px}
+#pickHint .cut::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 2px 0;border-radius:50%;background:var(--accent)}
+#pickHint .whole-object::before{background:#ffb15c}
+#pickHint #precision{font-size:12px;gap:5px;background:#ffffff0d}
+#pickHint #precision:hover{background:#ffffff20}
+#pickHint #precision.snapped{background:#1e3c3d;color:var(--accent)}
+#snapPanel{position:fixed;inset:auto;margin:0;width:min(266px,94vw);border:1px solid #475464;border-radius:11px;padding:9px 14px 14px;background:var(--panel);color:var(--ink);max-height:calc(100dvh - 16px);overflow:auto;box-shadow:0 12px 36px #08101e55}
+#snapPanel .snap-space{background:var(--input);padding:3px;margin:8px 0;border-radius:7px;gap:3px}
+#snapPanel .snap-space button{flex:1;font-size:12px}
+#snapPanel .snap-state{padding:9px 3px;border-top:1px solid var(--edge);margin-top:12px;cursor:pointer}
+#snapPanel kbd{font:11px system-ui;color:var(--quiet)}
+#snapPanel #movePoints{margin-top:12px;width:100%;font-size:12px;background:var(--input)}
+#snapPanel #movePoints:hover{background:#254147}
+#snapPanel input[type=checkbox]{accent-color:var(--accent)}
+#snapPanel .snap-step{display:grid;grid-template-columns:1fr 95px 14px;gap:8px;align-items:center;color:var(--quiet);font-size:12px;margin-top:6px}
+#snapPanel .snap-step input{min-width:0;height:30px;font:13px system-ui;padding:0 7px;background:var(--input);border:1px solid #35414e;border-radius:5px;color:var(--ink)}
+#snapPanel .snap-step input:invalid{border-color:#ff9684}
+@container stage (max-width:455px){
+  #pickHint #precision svg:last-child{display:none}
+  #pickHint:has(#precision){padding-left:6px;gap:2px}
+  #pickHint #precision{padding-inline:4px}
+  #pickHint .cut::before{display:none}
+}

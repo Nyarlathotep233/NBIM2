@@ -1,0 +1,29 @@
+#historyPanel.recovering>:not(#recoveryPanel),#historyPanel:not(.recovering)>#recoveryPanel{display:none}
+#recoveryPanel{min-height:0;display:flex;flex-direction:column}
+#recoveryPanel>.inline{padding:7px;border-bottom:1px solid var(--edge)}
+#recoveryPanel button{font-size:12px}
+#recoveryPanel #morePoints{border-top:1px solid var(--edge);border-radius:0}
+#myRecovery{color:#95d9d0;gap:5px}
+#myRecovery[data-state=on]::before,#myRecovery[data-state=pending]::before,#myRecovery[data-state=failed]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+#myRecovery[data-state=pending]::before{background:#e7ad5f}
+#myRecovery[data-state=failed]::before{background:#ff886e}
+#openHistory[data-state=pending]{color:#e7ad5f}
+#openHistory[data-state=failed]{color:#ff886e}
+.recovery-switch{padding:12px 14px;border-bottom:1px solid var(--edge)}
+.recovery-switch label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.recovery-switch input{accent-color:var(--accent);margin:0}
+.recovery-switch p{font-size:12px;color:var(--quiet);line-height:1.6;margin:6px 0 0}
+#recordState{color:var(--accent);font-size:12px;overflow-wrap:anywhere}
+#recordState:not(:empty){margin-top:6px}
+#recordState.failed,#recoveryIssue{color:#ffad89}
+#recoveryIssue:not(:empty){font-size:12px;padding:8px 14px;overflow-wrap:anywhere}
+#myPoints{overflow:auto;max-height:min(375px,49dvh);color:var(--quiet);padding:10px 7px;text-align:center;font-size:12px}
+#myPoints:empty{padding-block:0}
+.point-record{padding:3px 2px}
+.point-record+.point-record{border-top:1px solid var(--edge)}
+.point-record a{display:grid;grid-template-columns:minmax(0,1fr) auto;flex:1;align-items:center;gap:5px;min-width:0;color:var(--ink);text-decoration:none;text-align:left;padding:7px;border-radius:5px}
+.point-record a:hover,.point-record a:focus-visible{background:#253b41;color:var(--accent)}
+.point-record a strong{font-weight:500;font-size:13px}
+.point-record a :is(small,time){font-size:11px;color:#a4b0c1}
+.point-record a svg{justify-self:end;color:#8ed6c8}
+.point-record .inline:last-child{color:#ffbd97;padding:4px 6px}

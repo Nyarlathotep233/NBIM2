@@ -1,0 +1,21 @@
+#ifcNetwork summary{gap:6px;cursor:pointer}
+#ifcNetwork[open] summary>svg{transform:rotate(90deg)}
+#ifcNetwork>div{padding:0 12px 12px}
+.net-tabs{display:flex;padding:3px;background:var(--input);border-radius:7px;margin:0 4px 6px}
+.net-tabs button{flex:1;font-size:12px;border-radius:4px;min-height:26px}
+.net-tabs [aria-pressed=true]{background:#244343;color:var(--accent)}
+#ifcNetwork :is(.net-group,.net-jump){display:flex;align-items:center;gap:8px;width:100%;text-align:left;justify-content:start;padding:6px 8px;font-size:12px}
+#ifcNetwork small{font-weight:400;font-size:11px;color:var(--quiet)}
+.net-group span{flex:1;font-size:13px;font-weight:500}
+.net-group small{display:block;margin-top:3px}
+.net-group svg,.net-jump:not(:first-child) svg{color:var(--quiet)}
+.net-group:hover svg,.net-jump:first-child svg{color:var(--accent)}
+.net-port+.net-port{border-top:1px solid var(--edge);margin-top:4px;padding-top:4px}
+.net-jump:first-child{font-weight:600}
+.net-jump:not(:first-child){margin-left:16px;max-width:calc(100% - 16px)}
+.net-jump span{flex:1}
+#ifcNetwork .search{margin:0 4px 6px}
+.net-layers{max-height:min(35vh,340px);overflow:auto;overscroll-behavior:contain}
+.net-layers>small{display:block;padding:8px}
+.net-layers .net-group small{white-space:normal}
+.net-port>small{display:block;padding:3px 0 8px 30px}

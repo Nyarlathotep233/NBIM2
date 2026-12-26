@@ -1,0 +1,8 @@
+{% extends "team/base.html" %}
+{% block content %}
+<section class="sheet">
+  <h1>无法访问</h1>
+  <p>未找到该记录，或当前账号没有访问权限。</p>
+  <div class="actions"><a class="primary" href="/">{% if user.is_superuser %}返回平台管理{% else %}返回我的项目{% endif %}</a></div>
+</section>
+{% endblock %}

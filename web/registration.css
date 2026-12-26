@@ -1,0 +1,59 @@
+.asset .inline .by-location{padding:0 2px;min-height:24px;margin-left:auto}
+#pickBaseModel{margin:12px 0 0;color:var(--accent);font-size:12px}
+#pickBaseModel~.asset .by-location{color:var(--accent);padding-inline:5px;gap:3px;font-size:12px;background:#203c3f}
+#pickBaseModel~.asset .by-location::after{content:'坐标'}
+#regExtras{border:1px solid var(--edge);border-radius:6px;margin-top:12px;font-size:12px}
+#regExtras summary{cursor:pointer;padding:8px 11px;color:var(--accent)}
+#regExtras p{margin:0 11px 6px;color:var(--quiet);overflow-wrap:anywhere;line-height:1.5}
+#regExtras>div{max-height:148px;overflow:auto;padding-bottom:5px}
+#regExtras label{display:flex;gap:8px;align-items:center;padding:5px 11px;cursor:pointer}
+#regExtras label:hover{background:var(--input)}
+#regExtras input{accent-color:var(--accent);margin:0}
+#regExtras small{max-width:50%;margin-left:auto;font-size:12px;color:var(--quiet)}
+.placement-info .section-title button{padding:0 6px;font-size:12px;color:var(--accent);gap:5px}
+.source.placement-info dl{grid-template-columns:max-content minmax(0,1fr);column-gap:14px}
+.source.placement-info dd{font-variant-numeric:tabular-nums;line-height:1.5}
+.bench #geoRegister{padding:0;width:min(568px,95vw);max-height:92dvh;overflow:hidden;box-shadow:0 18px 64px #050b1590}
+#geoRegister[open]{display:flex;flex-direction:column}
+#geoRegister .reg-title{padding:13px 16px 13px 21px;border-bottom:1px solid var(--edge);font-size:16px;gap:12px}
+.reg-title svg:first-child{color:var(--accent)}
+#geoTitle{white-space:nowrap}
+.reg-title span,.reg-caption span{font-size:12px;color:var(--quiet)}
+.reg-body{overflow:auto;padding:0 22px 20px}
+.reg-modes{padding:12px 22px 0}
+.reg-modes button{padding:0 12px}
+.reg-modes button[aria-pressed="true"]{background:#203c3f;color:var(--accent)}
+#regAlign p,#alignment{font-size:12px;color:var(--quiet);margin:12px 0 0;line-height:1.6}
+#alignment{user-select:text;color:var(--ink)}
+.reg-body .reg-caption{margin-top:14px;gap:8px;min-height:32px}
+.reg-caption b{font-weight:600;white-space:nowrap}
+.reg-body select{margin-left:auto;flex:1;min-width:0;padding:0 8px;background:var(--input);border-color:var(--edge);text-overflow:ellipsis}
+.reg-body button{min-height:26px;font-size:12px;color:var(--accent);gap:4px;padding:0 6px}
+#regPoint,.reg-fixed,#regReference{user-select:text;font-size:12px;color:var(--quiet);margin-top:7px;overflow-wrap:anywhere}
+.reg-fixed{color:var(--ink)}
+#regReference{padding:7px 11px 11px;background:#182f34;border-radius:6px;color:#c6e7e6;line-height:1.7}
+#regReference small{font-size:12px;color:#b2c4cd}
+#regReference label{display:flex;align-items:center;gap:6px;margin-top:5px;cursor:pointer}
+#regReference input{accent-color:var(--accent);margin:0}
+.reg-fields{display:grid;grid-template-columns:1fr 1fr .8fr 28px 28px;gap:4px;margin-top:6px;align-items:center}
+.reg-head{font-size:12px;color:var(--quiet);margin-top:8px}
+.reg-fields input{min-width:0;height:32px;padding:0 7px;background:var(--input);color:var(--ink);border:1px solid var(--edge);border-radius:5px;font-variant-numeric:tabular-nums}
+.reg-fields input::-webkit-inner-spin-button{appearance:none}
+.reg-row button{width:28px;padding:0}
+.reg-row button:last-child:not(:nth-child(4)){color:var(--quiet)}
+.reg-row:only-child button:nth-child(5){display:none}
+.reg-row:is(:focus-within,.chosen) input{border-color:#487672}
+#regIssue{color:#ffbc9c;margin:0 22px 14px}
+#regIssue:empty{display:none}
+.reg-foot{padding:12px 16px;border-top:1px solid var(--edge)}
+.bench #pickGeo{position:absolute;top:70px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 11px}
+@media(max-width:520px){
+  #geoRegister .reg-title,.reg-body,.reg-foot,.reg-modes{padding-inline:12px}
+  .reg-body .reg-caption{gap:3px}
+  .reg-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr)}
+  .reg-row button:nth-child(4){grid-column:1;width:100%;font-size:11px;justify-content:start}
+  .reg-row button:nth-child(4)::after{content:"取点"}
+  .reg-row button:nth-child(5){grid-column:3;justify-self:end}
+  .reg-row{padding-bottom:3px;border-bottom:1px solid var(--edge)}
+  .reg-fields input{padding-inline:4px;font-size:12px}
+}

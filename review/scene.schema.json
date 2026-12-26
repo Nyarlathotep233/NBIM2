@@ -1,0 +1,771 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NBIM2 scene 1 and legacy study",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "name",
+    "instances",
+    "rules"
+  ],
+  "properties": {
+    "format": {
+      "enum": ["nbim2.study/1","nbim2.scene/1"]
+    },
+    "name": {
+      "type": "string"
+    },
+    "cover": {"type":"string","pattern":"^data:image/jpeg;base64,[a-zA-Z0-9+/]+={0,2}$"},
+    "instances": {
+      "type": "array"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "sets": {"type":"array", "items":{"$ref":"#/$defs/selectionSet"}},
+    "assemblies":{"type":"array","items":{
+      "type":"object","additionalProperties":false,"required":["id","name"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"name":{"type":"string"},
+        "assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"}}
+    }},
+    "subscenes":{"type":"array","items":{
+      "type":"object","additionalProperties":false,"required":["id","name"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"parent":{"$ref":"#/$defs/id"}}
+    }},
+    "spatial": {
+      "type":"object","required":["origin","layers"],"additionalProperties":false,
+      "properties":{
+        "origin":{"$ref":"#/$defs/geo"},
+        "maps":{"type":"array","items":{"$ref":"#/$defs/map"}},
+        "layers":{"type":"array","items":{
+          "$ref":"#/$defs/pose","required":["id","version","visible"],"unevaluatedProperties":false,
+          "not":{"required":["anchor","frame"]},
+          "properties":{"id":{"$ref":"#/$defs/id"},"version":{"$ref":"#/$defs/id"},"visible":{"type":"boolean"},
+            "frame":{"const":"local-z-up"},
+            "focusView":{"$ref":"#/$defs/camera"},
+            "name":{"type":"string"},"assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},"anchor":{"$ref":"#/$defs/geo"}}
+        }}
+      }
+    },
+    "camera":{"$ref":"#/$defs/camera"},
+    "environment":{"$ref":"#/$defs/environment"},
+    "lights":{"type":"array","items":{"$ref":"#/$defs/light"}},
+    "projectors":{"type":"array","items":{"$ref":"#/$defs/projector"}},
+    "sheets":{"type":"array","items":{"$ref":"#/$defs/sheet"}},
+    "panoramas":{"type":"array","items":{"$ref":"#/$defs/panorama"}},
+    "labels":{"type":"array","items":{"$ref":"#/$defs/label"}},
+    "widgets":{"type":"array","items":{"$ref":"#/$defs/widget"}},
+    "motions":{"type":"array","items":{"$ref":"#/$defs/motion"}},
+    "triggers":{"type":"array","items":{"$ref":"#/$defs/trigger"}},
+    "shapes":{"type":"array","items":{"oneOf":[{"$ref":"#/$defs/shape"},{"$ref":"#/$defs/surfaceEdit"},{"$ref":"#/$defs/batch"}]}},
+    "home":{"$ref":"#/$defs/id"},
+    "viewpoints":{"type":"array","items":{"$ref":"#/$defs/viewpoint"}}
+  },
+  "if": {"properties":{"format":{"const":"nbim2.study/1"}}},
+  "then": {"properties":{"instances":{"items":{"$ref":"#/$defs/studyInstance"}}}},
+  "else": {"properties":{"instances":{"items":{"$ref":"#/$defs/instance"}}}},
+  "$defs": {
+    "nonnegative":{"type":"number","minimum":0},
+    "stroke":{"type":"object","additionalProperties":false,"required":["color","width"],
+      "properties":{"color":{"$ref":"#/$defs/rgb"},"width":{"type":"number","exclusiveMinimum":0}}},
+    "widgetField":{
+      "type":"object","required":["kind"],"unevaluatedProperties":false,"oneOf":[
+        {"required":["name"],"properties":{"kind":{"const":"attribute"},"name":{"type":"string"}}},
+        {"required":["path"],"properties":{"kind":{"enum":["property","quantity"]},
+          "path":{"type":"array","items":{"type":"string"},"minItems":2,"maxItems":2}}},
+        {"required":["channel"],"properties":{"kind":{"const":"input"},"channel":{"type":"string"}}}
+      ]
+    },
+    "widget":{
+      "type":"object","unevaluatedProperties":false,
+      "required":["id","name","kind","box","accent","color","background","fontSize"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"visible":{"type":"boolean"},"subscene":{"$ref":"#/$defs/id"},
+        "accent":{"$ref":"#/$defs/rgb"},"color":{"$ref":"#/$defs/rgb"},"background":{"$ref":"#/$defs/rgb"},
+        "fontSize":{"$ref":"#/$defs/positive"},
+        "box":{"type":"object","additionalProperties":false,"required":["x","y","width","height"],
+          "properties":{"x":{"$ref":"#/$defs/factor"},"y":{"$ref":"#/$defs/factor"},
+            "width":{"$ref":"#/$defs/positive"},"height":{"$ref":"#/$defs/positive"}}}
+      },
+      "oneOf":[
+        {"required":["text"],"properties":{"kind":{"const":"note"},"text":{"type":"string"},"interval":{"$ref":"#/$defs/positive"}}},
+        {"properties":{"kind":{"const":"live"}}},
+        {"required":["video"],"properties":{"kind":{"const":"video"},"video":{"$ref":"#/$defs/id"}}},
+        {"required":["image"],"properties":{"kind":{"const":"image"},"image":{"$ref":"#/$defs/id"}}},
+        {"required":["scope","source","action"],"properties":{
+          "scope":{"oneOf":[{"const":"selection"},{"type":"object","additionalProperties":false,
+            "required":["set"],"properties":{"set":{"$ref":"#/$defs/id"}}}]},
+          "source":{"$ref":"#/$defs/widgetField"},
+          "action":{"enum":["select","focus","event"]},"whenSelected":{"type":"boolean"},
+          "digits":{"type":"integer","minimum":0,"maximum":100}
+        },"oneOf":[
+          {"properties":{"kind":{"enum":["list","metric","column","bar","line","pie"]}}},
+          {"required":["interval"],"properties":{"kind":{"enum":["scrollList","ticker"]},"interval":{"$ref":"#/$defs/positive"}}},
+          {"required":["series"],"properties":{"kind":{"enum":["stackedColumn","stackedBar","stackedLine","combo"]},
+            "series":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,
+              "required":["source","color"],"properties":{"source":{"$ref":"#/$defs/widgetField"},"color":{"$ref":"#/$defs/rgb"}}}}}},
+          {"required":["min","max"],"properties":{"kind":{"enum":["progress","ring","gauge","liquid"]},
+            "min":{"type":"number"},"max":{"type":"number"}}}
+        ]}
+      ]
+    },
+    "label":{
+      "type":"object","additionalProperties":false,
+      "required":["id","name","position","source","offset","icon","color","background","fontSize","action"],
+      "if":{"anyOf":[{"properties":{"source":{"properties":{"kind":{"not":{"const":"text"}}}}}},
+                     {"properties":{"action":{"const":"select"}}}]},
+      "then":{"required":["target"]},
+      "allOf":[{"if":{"properties":{"action":{"const":"video"}}},"then":{"required":["video"]}}],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"group":{"type":"string"},
+        "assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},"visible":{"type":"boolean"},
+        "position":{"$ref":"#/$defs/xyz"},"target":{"$ref":"#/$defs/target","required":["globalId"]},
+        "source":{"type":"object","required":["kind"],"unevaluatedProperties":false,"oneOf":[
+          {"required":["text"],"properties":{"kind":{"const":"text"},"text":{"type":"string"}}},
+          {"required":["name"],"properties":{"kind":{"const":"attribute"},"name":{"type":"string"}}},
+          {"required":["path"],"properties":{"kind":{"const":"property"},"path":{"type":"array","items":{"type":"string"},"minItems":2,"maxItems":2}}},
+          {"required":["channel"],"properties":{"kind":{"const":"input"},"channel":{"type":"string"}}}
+        ]},
+        "offset":{"type":"array","items":{"type":"number"},"minItems":2,"maxItems":2},
+        "leader":{"$ref":"#/$defs/stroke"},
+        "billboard":{"type":"object","additionalProperties":false,"required":["width","offset"],
+          "properties":{"width":{"type":"number","exclusiveMinimum":0},"offset":{"$ref":"#/$defs/xyz"},
+            "sprite":{"type":"object","additionalProperties":false,"required":["image","rotation","opacity"],
+              "properties":{"image":{"$ref":"#/$defs/id"},"rotation":{"type":"number"},"opacity":{"$ref":"#/$defs/factor"}}}}},
+        "card":{"type":"object","additionalProperties":false,"required":["width","height","html","css"],
+          "properties":{
+            "width":{"type":"integer","minimum":1,"maximum":4096},"height":{"type":"integer","minimum":1,"maximum":4096},
+            "html":{"type":"string"},"css":{"type":"string"},"image":{"$ref":"#/$defs/id"}
+          }},
+        "near":{"$ref":"#/$defs/nonnegative"},"far":{"$ref":"#/$defs/nonnegative"},
+        "icon":{"enum":["pin","flag","info","alert","none"]},
+        "color":{"$ref":"#/$defs/rgb"},"background":{"$ref":"#/$defs/rgb"},
+        "fontSize":{"type":"number","exclusiveMinimum":0},"action":{"enum":["focus","select","event","video"]},
+        "video":{"$ref":"#/$defs/id"}
+      }
+    },
+    "panorama":{
+      "type":"object","additionalProperties":false,
+      "required":["id","name","image","position","yaw","pitch","fov"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},"visible":{"type":"boolean"},
+        "image":{"$ref":"#/$defs/id"},"position":{"$ref":"#/$defs/xyz"},
+        "yaw":{"type":"number"},"pitch":{"type":"number","minimum":-90,"maximum":90},
+        "fov":{"type":"number","exclusiveMinimum":0,"exclusiveMaximum":180}
+      }
+    },
+    "projector":{
+      "type":"object","additionalProperties":false,
+      "required":["id","name","media","targets","position","rotation","fov","aspect","scale","far","opacity","helper"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},"visible":{"type":"boolean"},
+        "position":{"$ref":"#/$defs/xyz"},"rotation":{"$ref":"#/$defs/pose/properties/rotation"},
+        "media":{"type":"object","additionalProperties":false,"required":["kind","version"],
+          "properties":{"kind":{"enum":["image","video"]},"version":{"$ref":"#/$defs/id"}}},
+        "targets":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/target"}},
+        "fov":{"type":"number","exclusiveMinimum":0,"exclusiveMaximum":180},
+        "aspect":{"type":"number","exclusiveMinimum":0},"scale":{"type":"number","exclusiveMinimum":0},
+        "far":{"type":"number","exclusiveMinimum":0},"opacity":{"$ref":"#/$defs/factor"},"helper":{"type":"boolean"}
+      }
+    },
+    "light":{
+      "$ref":"#/$defs/lightState","unevaluatedProperties":false,
+      "required":["id","name"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},"visible":{"type":"boolean"}
+      }
+    },
+    "lightState":{
+      "type":"object","required":["kind","position","rotation","color","intensity"],
+      "properties":{
+        "position":{"$ref":"#/$defs/xyz"},"rotation":{"$ref":"#/$defs/pose/properties/rotation"},
+        "color":{"$ref":"#/$defs/rgb"},"intensity":{"$ref":"#/$defs/nonnegative"}
+      },
+      "oneOf":[
+        {"properties":{"kind":{"const":"directional"}}},
+        {"required":["distance"],"properties":{"kind":{"const":"point"},"distance":{"$ref":"#/$defs/nonnegative"}}},
+        {"required":["distance","cone","penumbra"],"properties":{"kind":{"const":"spot"},"distance":{"$ref":"#/$defs/nonnegative"},
+          "cone":{"type":"number","exclusiveMinimum":0,"maximum":90},"penumbra":{"$ref":"#/$defs/factor"}}}
+      ]
+    },
+    "precipitation":{"type":"object","additionalProperties":false,
+      "required":["enabled","color","opacity","speed","density","size","angle"],
+      "properties":{"enabled":{"type":"boolean"},"color":{"$ref":"#/$defs/rgb"},"opacity":{"$ref":"#/$defs/factor"},
+        "speed":{"type":"number","minimum":0,"maximum":10},"density":{"type":"number","minimum":0,"maximum":10},
+        "size":{"$ref":"#/$defs/factor"},"angle":{"type":"number","minimum":0,"maximum":360}}},
+    "environment":{
+      "type":"object","additionalProperties":false,
+      "properties":{
+        "sun":{"type":"object","additionalProperties":false,"required":["color","intensity","azimuth","elevation"],
+          "properties":{"color":{"$ref":"#/$defs/rgb"},"intensity":{"$ref":"#/$defs/nonnegative"},
+            "azimuth":{"type":"number","minimum":-180,"maximum":180},"elevation":{"type":"number","minimum":-90,"maximum":90},
+            "moment":{"type":"object","additionalProperties":false,"required":["longitude","latitude","at"],
+              "properties":{"longitude":{"type":"number","minimum":-180,"maximum":180},"latitude":{"type":"number","minimum":-90,"maximum":90},
+                "at":{"type":"string","format":"date-time","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"}}}}},
+        "shadow":{"type":"object","additionalProperties":false,"required":["span","intensity"],
+          "properties":{"span":{"type":"number","exclusiveMinimum":0},"intensity":{"$ref":"#/$defs/factor"}}},
+        "occlusion":{"type":"object","additionalProperties":false,"required":["quality","radius","intensity"],
+          "properties":{"quality":{"enum":["balanced","fine"]},"radius":{"type":"number","exclusiveMinimum":0},
+            "intensity":{"$ref":"#/$defs/nonnegative"}}},
+        "ambient":{"type":"object","additionalProperties":false,"required":["color","intensity"],
+          "properties":{"color":{"$ref":"#/$defs/rgb"},"intensity":{"$ref":"#/$defs/nonnegative"}}},
+        "hemisphere":{"type":"object","additionalProperties":false,"required":["sky","ground","intensity"],
+          "properties":{"sky":{"$ref":"#/$defs/rgb"},"ground":{"$ref":"#/$defs/rgb"},"intensity":{"$ref":"#/$defs/nonnegative"}}},
+        "image":{"type":"object","additionalProperties":false,"required":["rotation","intensity"],
+          "oneOf":[{"required":["version"]},{"required":["faces"]}],
+          "properties":{"version":{"$ref":"#/$defs/id"},"rotation":{"type":"number"},"intensity":{"$ref":"#/$defs/nonnegative"},
+            "faces":{"type":"object","required":["px","nx","py","ny","pz","nz"],"maxProperties":6,
+              "additionalProperties":{"$ref":"#/$defs/id"}}}},
+        "background":{"oneOf":[
+          {"type":"object","additionalProperties":false,"required":["kind","intensity","blur"],
+            "properties":{"kind":{"const":"image"},"intensity":{"$ref":"#/$defs/nonnegative"},"blur":{"$ref":"#/$defs/factor"}}},
+          {"type":"object","additionalProperties":false,"required":["kind","color"],
+            "properties":{"kind":{"const":"solid"},"color":{"$ref":"#/$defs/rgb"}}},
+          {"type":"object","additionalProperties":false,"required":["kind","clouds","turbidity","rayleigh","mieCoefficient","mieDirectionalG"],
+            "properties":{"kind":{"const":"sky"},"turbidity":{"$ref":"#/$defs/nonnegative"},"clouds":{"$ref":"#/$defs/factor"},
+              "rayleigh":{"$ref":"#/$defs/nonnegative"},"mieCoefficient":{"$ref":"#/$defs/nonnegative"},"mieDirectionalG":{"$ref":"#/$defs/factor"}}}
+        ]},
+        "fog":{"type":"object","additionalProperties":false,"required":["color"],
+          "oneOf":[{"required":["near","far"],"not":{"required":["density"]}},
+            {"required":["density"],"not":{"anyOf":[{"required":["near"]},{"required":["far"]}]}}],
+          "properties":{"color":{"$ref":"#/$defs/rgb"},"density":{"$ref":"#/$defs/nonnegative"},
+            "near":{"$ref":"#/$defs/nonnegative"},"far":{"$ref":"#/$defs/nonnegative"}}},
+        "rain":{"$ref":"#/$defs/precipitation"},
+        "snow":{"$ref":"#/$defs/precipitation"},
+        "tone":{"type":"object","additionalProperties":false,"required":["operator","exposure"],
+          "properties":{"operator":{"enum":["aces","agx","neutral","linear"]},"exposure":{"$ref":"#/$defs/nonnegative"}}}
+      }
+    },
+    "map":{
+      "type":"object","required":["id","service","protocol","name","visible","opacity"],"unevaluatedProperties":false,
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"service":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},
+        "name":{"type":"string"},"visible":{"type":"boolean"},"opacity":{"type":"number","minimum":0,"maximum":1}
+      },
+      "oneOf":[
+        {"required":["vector"],"properties":{"protocol":{"enum":["GEOJSON","KML","SHP"]},"vector":{"$ref":"#/$defs/vector"}}},
+        {"properties":{"protocol":{"const":"TERRAIN"}}},
+        {"properties":{"protocol":{"const":"TMS"},"terrain":{"$ref":"#/$defs/id"}}},
+        {"required":["layer","style","format","matrix"],"properties":{
+          "protocol":{"const":"WMTS"},"terrain":{"$ref":"#/$defs/id"},"layer":{"type":"string"},"style":{"type":"string"},"matrix":{"type":"string"},
+          "format":{"enum":["image/jpeg","image/png","image/webp"]}
+        }},
+        {"required":["layer","style","format","version","crs","maxLevel"],"properties":{
+          "protocol":{"const":"WMS"},"terrain":{"$ref":"#/$defs/id"},"layer":{"type":"string"},"style":{"type":"string"},
+          "format":{"enum":["image/jpeg","image/png","image/webp"]},"version":{"enum":["1.3.0","1.1.1"]},
+          "crs":{"enum":["EPSG:3857","EPSG:4326"]},"maxLevel":{"type":"integer","minimum":0,"maximum":24}
+        }}
+      ]
+    },
+    "vector":{
+      "type":"object","additionalProperties":false,
+      "required":["color","height","fill","lines","points","width","size","textSize"],
+      "properties":{
+        "color":{"$ref":"#/$defs/rgb"},"height":{"type":"number"},"useZ":{"type":"boolean"},
+        "minZoom":{"type":"number"},"fill":{"type":"boolean"},"lines":{"type":"boolean"},"points":{"type":"boolean"},
+        "width":{"type":"number","exclusiveMinimum":0},"size":{"type":"number","exclusiveMinimum":0},
+        "textSize":{"type":"number","exclusiveMinimum":0},"label":{"type":"string"},"declutter":{"type":"boolean"},
+        "outline":{"$ref":"#/$defs/stroke"},
+        "extrusion":{"type":"object","oneOf":[
+          {"required":["top"],"additionalProperties":false,"properties":{"top":{"type":"number"}}},
+          {"required":["field","unit"],"additionalProperties":false,"properties":{"field":{"type":"string"},"unit":{"enum":["m","ft"]}}}
+        ]},
+        "palette":{"oneOf":[{"$ref":"#/$defs/vectorPaint"},
+          {"type":"object","required":["byGeometry"],"additionalProperties":false,
+            "properties":{"byGeometry":{"type":"object","propertyNames":{"enum":["Point","LineString","Polygon"]},
+              "additionalProperties":{"$ref":"#/$defs/vectorPaint"}}}}]}
+      }
+    },
+    "vectorPaint":{"type":"object","required":["field"],"additionalProperties":false,
+      "oneOf":[{"required":["entries"]},{"required":["steps"]}],
+      "properties":{"field":{"type":"string"},
+        "entries":{"type":"array","items":{"type":"object","required":["value","color"],"additionalProperties":false,
+          "properties":{"color":{"$ref":"#/$defs/rgb"},"value":{"type":["string","boolean","number"]}}}},
+        "steps":{"type":"array","items":{"type":"object","required":["from","color"],"additionalProperties":false,
+          "properties":{"color":{"$ref":"#/$defs/rgb"},"from":{"type":"number"}}}}
+      }
+    },
+    "surfaceEdit":{
+      "type":"object","required":["id","name","kind","layer","points"],"unevaluatedProperties":false,
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},
+        "frame":{"$ref":"#/$defs/pose","unevaluatedProperties":false},"layer":{"$ref":"#/$defs/id"},
+        "visible":{"type":"boolean"},"points":{"type":"array","minItems":3,"items":{"$ref":"#/$defs/xyz"}}
+      },
+      "oneOf":[
+        {"required":["base","depth"],"properties":{
+          "kind":{"enum":["flatten","excavate"]},"base":{"type":"number"},"depth":{"type":"number"}
+        }},
+        {"required":["opacity"],"properties":{
+          "kind":{"const":"terrainOpacity"},"opacity":{"type":"number","minimum":0,"maximum":1}
+        }},
+        {"required":["video","opacity"],"properties":{
+          "kind":{"const":"groundVideo"},"opacity":{"$ref":"#/$defs/factor"},"video":{"$ref":"#/$defs/id"}
+        }}
+      ]
+    },
+    "batch":{
+      "type":"object","required":["id","name","kind","profile","members","opacity"],"additionalProperties":false,
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},
+        "kind":{"const":"batch"},"visible":{"type":"boolean"},"opacity":{"$ref":"#/$defs/factor"},
+        "frame":{"$ref":"#/$defs/pose","unevaluatedProperties":false},
+        "profile":{"type":"object","unevaluatedProperties":false,"oneOf":[
+          {"required":["radius"],"properties":{"radius":{"type":"number","exclusiveMinimum":0}}},
+          {"required":["vertices"],"properties":{"vertices":{"type":"array","minItems":3,
+            "items":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}}}}}
+        ]},
+        "members":{"type":"array","items":{
+          "type":"object","additionalProperties":false,"required":["id","bottom","top","color"],
+          "properties":{"id":{"$ref":"#/$defs/id"},"bottom":{"$ref":"#/$defs/xyz"},
+            "top":{"$ref":"#/$defs/xyz"},"color":{"$ref":"#/$defs/rgb"}}
+        }}
+      }
+    },
+    "positive":{"type":"number","exclusiveMinimum":0},
+    "level":{"type":"number","minimum":0,"maximum":10},
+    "shape":{
+      "type":"object","required":["id","name","kind","points","color","opacity"],"unevaluatedProperties":false,
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},
+        "frame":{"$ref":"#/$defs/pose","unevaluatedProperties":false},
+        "visible":{"type":"boolean"},"color":{"$ref":"#/$defs/rgb"},
+        "opacity":{"type":"number","minimum":0,"maximum":1},
+        "points":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/xyz"}}
+      },
+      "oneOf":[
+        {"properties":{"kind":{"const":"area"},"points":{"minItems":3},"outline":{"$ref":"#/$defs/rgb"},"texture":{"$ref":"#/$defs/id"}}},
+        {"required":["weights","radius","gradient","height","range","wireframe"],"properties":{
+          "kind":{"const":"heatmap"},"weights":{"type":"array","items":{"type":"number"}},
+          "height":{"type":"number"},"wireframe":{"type":"boolean"},"radius":{"$ref":"#/$defs/positive"},
+          "range":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}},
+          "gradient":{"type":"array","minItems":1,"items":{
+            "type":"object","additionalProperties":false,"required":["at","color"],
+            "properties":{"at":{"$ref":"#/$defs/factor"},"color":{"$ref":"#/$defs/rgb"}}
+          }}
+        }},
+        {"required":["height"],"properties":{
+          "kind":{"const":"extrusion"},"points":{"minItems":3},"height":{"type":"number","not":{"const":0}},"outline":{"$ref":"#/$defs/rgb"}
+        }},
+        {"required":["speed","angle","spacing"],"properties":{
+          "kind":{"const":"water"},"points":{"minItems":3},"outline":{"$ref":"#/$defs/rgb"},
+          "speed":{"type":"number"},"angle":{"type":"number"},"spacing":{"type":"number","exclusiveMinimum":0}
+        }},
+        {"required":["height","speed","closed"],"properties":{
+          "kind":{"const":"fence"},"points":{"minItems":2},"height":{"type":"number","not":{"const":0}},"speed":{"type":"number"},"closed":{"type":"boolean"}
+        },"if":{"properties":{"closed":{"const":true}}},"then":{"properties":{"points":{"minItems":3}}}},
+        {"required":["speed","width"],"properties":{
+          "kind":{"enum":["line","trail"]},"points":{"minItems":2},"speed":{"type":"number"},"width":{"type":"number","exclusiveMinimum":0},
+          "texture":{"$ref":"#/$defs/id"}
+        }},
+        {"required":["radius","speed"],"properties":{
+          "points":{"maxItems":1},"radius":{"$ref":"#/$defs/positive"},"speed":{"type":"number"}
+        },"oneOf":[
+          {"properties":{"kind":{"const":"ring"}}},
+          {"required":["height"],"properties":{"kind":{"const":"shield"},"height":{"$ref":"#/$defs/positive"}}},
+          {"required":["sweep"],"properties":{"kind":{"const":"radar"},"sweep":{"type":"number","exclusiveMinimum":0,"maximum":360}}}
+        ]},
+        {"required":["width","height","speed"],"properties":{
+          "points":{"maxItems":1},"width":{"$ref":"#/$defs/positive"},"height":{"$ref":"#/$defs/positive"},"speed":{"$ref":"#/$defs/level"}
+        },"oneOf":[
+          {"properties":{"kind":{"const":"smoke"}}},
+          {"required":["density"],"properties":{"kind":{"const":"snow"},"density":{"$ref":"#/$defs/level"}}},
+          {"required":["depth","angle"],"properties":{"kind":{"const":"spray"},"depth":{"$ref":"#/$defs/positive"},"angle":{"type":"number"}}},
+          {"required":["strength","lacunarity","magnitude"],"properties":{
+            "kind":{"const":"flame"},"strength":{"type":"number","minimum":0,"maximum":5},
+            "lacunarity":{"$ref":"#/$defs/level"},"magnitude":{"$ref":"#/$defs/level"}
+          }}
+        ]}
+      ]
+    },
+    "rgb":{"type":"string","pattern":"^#[0-9a-fA-F]{6}$"},
+    "sheet":{
+      "type":"object","additionalProperties":false,"required":["id","name","image","marks"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},"name":{"type":"string"},"image":{"$ref":"#/$defs/id"},
+        "marks":{"type":"array","items":{
+          "type":"object","additionalProperties":false,"required":["target","rect","color"],
+          "properties":{
+            "target":{"$ref":"#/$defs/target"},"color":{"$ref":"#/$defs/rgb"},
+            "rect":{"type":"array","minItems":4,"maxItems":4,"items":{"$ref":"#/$defs/factor"}}
+          }
+        }}
+      }
+    },
+    "target":{
+      "type":"object","additionalProperties":false,"required":["instance","version"],
+      "not":{"required":["globalId","node"]},
+      "properties":{
+        "instance":{"$ref":"#/$defs/id"},"version":{"$ref":"#/$defs/id"},
+        "globalId":{"type":"string"},"node":{"$ref":"#/$defs/id"}
+      }
+    },
+    "trigger":{
+      "type":"object","additionalProperties":false,"required":["id","name","enabled","region","actions"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"subscene":{"$ref":"#/$defs/id"},
+        "enabled":{"type":"boolean"},
+        "region":{"type":"object","required":["kind"],"unevaluatedProperties":false,"oneOf":[
+          {"required":["center","radius"],"properties":{
+            "kind":{"const":"camera"},"center":{"$ref":"#/$defs/xyz"},"radius":{"type":"number","exclusiveMinimum":0}
+          }},
+          {"required":["watch","points","normal"],"properties":{
+            "kind":{"const":"area"},"watch":{"$ref":"#/$defs/target"},"normal":{"$ref":"#/$defs/xyz"},
+            "points":{"type":"array","minItems":3,"items":{"$ref":"#/$defs/xyz"}}
+          }}
+        ]},
+        "actions":{"type":"array","items":{
+          "type":"object","required":["on","op"],"unevaluatedProperties":false,
+          "properties":{"on":{"enum":["enter","leave"]}},
+          "oneOf":[
+            {"required":["target"],"properties":{"op":{"enum":["hide","show"]},"target":{"$ref":"#/$defs/target","not":{"required":["node"]}}}},
+            {"required":["target"],"properties":{"op":{"const":"focus"},"target":{"$ref":"#/$defs/target"}}},
+            {"required":["target"],"properties":{"op":{"const":"isolate"},"target":{"$ref":"#/$defs/target","required":["globalId"]}}},
+            {"required":["motion"],"properties":{"op":{"enum":["play","stop"]},"motion":{"$ref":"#/$defs/id"}}},
+            {"required":["name"],"properties":{"op":{"const":"signal"},"name":{"type":"string"}}},
+            {"properties":{"op":{"const":"restore"}}}
+          ]
+        }}
+      }
+    },
+    "keyEase":{"enum":["linear","smooth","hold"]},
+    "motion":{
+      "type":"object","required":["id","kind","name","loop"],"unevaluatedProperties":false,
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"subscene":{"$ref":"#/$defs/id"},
+        "kind":{"enum":["camera","object","path","light","material"]},"loop":{"enum":["once","repeat","pingpong"]}
+      },
+      "oneOf":[
+      {"required":["points","speed","height","showLine","distance","pitch"],"properties":{
+        "kind":{"const":"path"},
+        "points":{"type":"array","minItems":2,"items":{"$ref":"#/$defs/xyz"}},
+        "speed":{"type":"number","exclusiveMinimum":0},"height":{"type":"number"},
+        "distance":{"type":"number","minimum":0},"pitch":{"type":"number","minimum":-90,"maximum":90},
+        "fov":{"type":"number","exclusiveMinimum":0,"exclusiveMaximum":180},
+        "showLine":{"type":"boolean"},
+        "actor":{
+          "type":"object","additionalProperties":false,"required":["step","offset"],
+          "properties":{
+            "step":{"type":"number","exclusiveMinimum":0},"offset":{"type":"number"},
+            "model":{
+              "type":"object","additionalProperties":false,"required":["version","scale","yaw"],
+              "properties":{
+                "version":{"$ref":"#/$defs/id"},"animation":{"$ref":"#/$defs/id"},
+                "scale":{"type":"number","exclusiveMinimum":0},"yaw":{"type":"number"}
+              }
+            }
+          }
+        }
+      }},
+      {"required":["keys"],"properties":{
+        "kind":{"const":"camera"},
+        "keys":{"type":"array","minItems":1,"items":{
+          "type":"object","additionalProperties":false,"required":["at","view"],
+          "properties":{"at":{"type":"number","minimum":0},"ease":{"$ref":"#/$defs/keyEase"},"view":{"$ref":"#/$defs/camera"}}
+        }}
+      }},
+      {"required":["keys","light"],"properties":{
+        "kind":{"const":"light"},"light":{"$ref":"#/$defs/id"},
+        "keys":{"type":"array","minItems":1,"items":{
+          "type":"object","additionalProperties":false,"required":["at","state"],
+          "properties":{"at":{"type":"number","minimum":0},"ease":{"$ref":"#/$defs/keyEase"},"visible":{"type":"boolean"},"state":{"$ref":"#/$defs/lightState","unevaluatedProperties":false}}
+        }}
+      }},
+      {"required":["keys","target","slot","channel"],"properties":{
+        "kind":{"const":"material"},"slot":{"type":"string","minLength":1},
+        "target":{"$ref":"#/$defs/target"},
+        "channel":{"enum":["color","emissive","emissiveIntensity","metalness","roughness","opacity",
+          "clearcoat","clearcoatRoughness","ior","specularIntensity","specularColor","sheen","sheenColor","sheenRoughness",
+          "iridescence","iridescenceIOR","iridescenceThicknessMinimum","iridescenceThicknessMaximum",
+          "transmission","thickness","attenuationDistance","attenuationColor"]},
+        "keys":{"type":"array","minItems":1,"items":{
+          "type":"object","additionalProperties":false,"required":["at","value"],
+          "properties":{"at":{"$ref":"#/$defs/nonnegative"},"ease":{"$ref":"#/$defs/keyEase"},"value":true}
+        }}
+      },
+        "if":{"properties":{"channel":{"enum":["color","emissive","specularColor","sheenColor","attenuationColor"]}}},
+        "then":{"properties":{"keys":{"items":{"properties":{"value":{"$ref":"#/$defs/rgb"}}}}}},
+        "else":{"properties":{"keys":{"items":{"properties":{"value":{"$ref":"#/$defs/nonnegative"}}}}},
+          "allOf":[
+            {"if":{"properties":{"channel":{"enum":["metalness","roughness","opacity","clearcoat","clearcoatRoughness",
+              "specularIntensity","sheen","sheenRoughness","iridescence","transmission"]}}},
+              "then":{"properties":{"keys":{"items":{"properties":{"value":{"maximum":1}}}}}}},
+            {"if":{"properties":{"channel":{"enum":["ior","iridescenceIOR"]}}},
+              "then":{"properties":{"keys":{"items":{"properties":{"value":{"minimum":1}}}}}}},
+            {"if":{"properties":{"channel":{"const":"attenuationDistance"}}},
+              "then":{"properties":{"keys":{"items":{"properties":{"value":{"exclusiveMinimum":0}}}}}}}
+          ]}
+      },
+      {"required":["keys","target"],"properties":{
+        "kind":{"const":"object"},
+        "target":{"$ref":"#/$defs/target"},
+        "keys":{"type":"array","minItems":1,"items":{
+          "type":"object","additionalProperties":false,"required":["at","pose"],
+          "properties":{"at":{"type":"number","minimum":0},"ease":{"$ref":"#/$defs/keyEase"},"visible":{"type":"boolean"},"pose":{"$ref":"#/$defs/pose","unevaluatedProperties":false}}
+        }}
+      }}]
+    },
+    "geo":{"type":"object","additionalProperties":false,"required":["longitude","latitude","height"],
+      "properties":{
+        "longitude":{"type":"number","minimum":-180,"maximum":180},
+        "latitude":{"type":"number","minimum":-90,"maximum":90},
+        "height":{"type":"number"}
+      }},
+    "camera":{
+      "type":"object","additionalProperties":false,"required":["eye","target"],
+      "if":{"not":{"required":["orthoHeight"]}},
+      "then":{"properties":{"clip":{"properties":{"near":{"exclusiveMinimum":0}}}}},
+      "properties":{
+        "eye":{"$ref":"#/$defs/xyz"},"target":{"$ref":"#/$defs/xyz"},
+        "up":{"$ref":"#/$defs/xyz","not":{"const":[0,0,0]}},
+        "fov":{"type":"number","exclusiveMinimum":0,"exclusiveMaximum":180},
+        "orthoHeight":{"type":"number","exclusiveMinimum":0},
+        "clip":{"type":"object","required":["near","far"],"additionalProperties":false,
+          "properties":{"near":{"type":"number","minimum":0},"far":{"oneOf":[{"type":"number","exclusiveMinimum":0},{"const":"auto"}]}}}
+      }
+    },
+    "viewpoint":{
+      "type":"object","additionalProperties":false,"required":["id","name","camera"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"name":{"type":"string"},"camera":{"$ref":"#/$defs/camera"},
+        "subscene":{"$ref":"#/$defs/id"},
+        "thumbnail":{"type":"string","pattern":"^data:image/jpeg;base64,[a-zA-Z0-9+/]+=*$"},
+        "note":{"type":"object","additionalProperties":false,"required":["point","text","color"],
+          "properties":{"point":{"$ref":"#/$defs/xyz"},"text":{"type":"string"},
+            "color":{"type":"string","pattern":"^#[0-9a-fA-F]{6}$"}}}
+      }
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "xyz": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "pose": {
+      "type": "object",
+      "required": ["position","rotation","scale"],
+      "properties": {
+        "position": {"$ref":"#/$defs/xyz"},
+        "rotation": {"type":"array","minItems":4,"maxItems":4,"items":{"type":"number"}},
+        "scale": {"$ref":"#/$defs/xyz","items":{"not":{"const":0}}}
+      }
+    },
+    "instance": {
+      "$ref": "#/$defs/pose",
+      "required": ["id","version"],
+      "properties": {
+        "name":{"type":"string"},"visible":{"type":"boolean"},
+        "focusView":{"$ref":"#/$defs/camera"},
+        "render":{"type":"object","additionalProperties":false,"properties":{
+          "frustumCulling":{"type":"boolean"},"order":{"type":"number"},
+          "castShadow":{"type":"boolean"},"receiveShadow":{"type":"boolean"}
+        }},
+        "assembly":{"$ref":"#/$defs/id"},"subscene":{"$ref":"#/$defs/id"},
+        "id":{"$ref":"#/$defs/id"},
+        "version":{"$ref":"#/$defs/id"}
+      },
+      "if":{"required":["kind"]},
+      "then":{
+        "properties":{"kind":{"enum":["gltf","primitive"]},"materials":{"$ref":"#/$defs/edits"}},
+        "if":{"properties":{"kind":{"const":"primitive"}}},
+        "then":{"required":["geometry"],"properties":{
+          "geometry":{"type":"object","additionalProperties":false,"required":["type","parameters"],
+            "properties":{"type":{"type":"string"},"parameters":{"type":"object","additionalProperties":{"type":"number"}},
+              "profile":{"type":"array","minItems":2,"maxItems":1024,"items":{
+                "type":"array","maxItems":2,"minItems":2,"prefixItems":[{"type":"number","minimum":0},{"type":"number"}]}},
+              "path":{"type":"object","additionalProperties":false,"required":["points","curveType","closed","tension"],
+                "properties":{"points":{"type":"array","minItems":2,"items":{"$ref":"#/$defs/xyz"}},
+                  "curveType":{"enum":["centripetal","chordal","catmullrom"]},"closed":{"type":"boolean"},"tension":{"type":"number"}}}
+            }},
+          "materials":{"propertyNames":{"const":"surface"}}
+        }},
+        "else":{"properties":{
+          "nodes":{"$ref":"#/$defs/transforms"},
+          "hiddenNodes":{"type":"array","items":{"$ref":"#/$defs/id"},"uniqueItems":true},
+          "nodeGeometry":{"type":"object","propertyNames":{"$ref":"#/$defs/id"},
+            "additionalProperties":{"type":"object","additionalProperties":false,"minProperties":1,
+              "properties":{"center":{"const":true},"vertexNormals":{"const":true}}}},
+          "nodeLights":{"type":"object","propertyNames":{"$ref":"#/$defs/id"},
+            "additionalProperties":{"type":"object","additionalProperties":false,"minProperties":1,
+              "properties":{"color":{"$ref":"#/$defs/rgb"},"intensity":{"$ref":"#/$defs/nonnegative"},
+                "distance":{"$ref":"#/$defs/nonnegative"},"cone":{"type":"number","exclusiveMinimum":0,"maximum":90},
+                "penumbra":{"$ref":"#/$defs/factor"}}}},
+          "variant":{"$ref":"#/$defs/id"},
+          "nodeMaterials":{"type":"object","additionalProperties":{"$ref":"#/$defs/edits"}},
+          "clipRate":{"type":"number"},
+          "animation":{"$ref":"#/$defs/id"}
+        }}
+      },
+      "else":{"properties":{
+        "components":{"$ref":"#/$defs/transforms"},
+        "materials":{"$ref":"#/$defs/ifcEdits"},
+        "componentMaterials":{"type":"object","additionalProperties":{"$ref":"#/$defs/ifcEdits"}}
+      }},
+      "unevaluatedProperties":false
+    },
+    "transforms":{
+      "type":"object","additionalProperties":{"$ref":"#/$defs/pose","unevaluatedProperties":false}
+    },
+    "factor":{"type":"number","minimum":0,"maximum":1},
+    "baseMaps":{"enum":["baseColor","normal","roughness","metalness","occlusion","emissive"]},
+    "graphicMaps":{"anyOf":[{"$ref":"#/$defs/baseMaps"},
+      {"enum":["clearcoat","clearcoatRoughness","clearcoatNormal","specularIntensity","specularColor","sheenColor",
+        "sheenRoughness","iridescence","iridescenceThickness","transmission","thickness"]}]},
+    "wrap":{"enum":["repeat","mirror","clamp"]},
+    "sampler":{"type":"object","properties":{
+      "repeatU":{"type":"number"},"repeatV":{"type":"number"},"wrapU":{"$ref":"#/$defs/wrap"},"wrapV":{"$ref":"#/$defs/wrap"}
+    }},
+    "normalSampler":{"$ref":"#/$defs/sampler","properties":{"scaleX":{"type":"number"},"scaleY":{"type":"number"}},"unevaluatedProperties":false},
+    "edits":{"type":"object","additionalProperties":{
+      "allOf":[{"$ref":"#/$defs/materialChannels"},{"$ref":"#/$defs/physicalChannels"}],
+      "properties":{
+        "textures":{"propertyNames":{"$ref":"#/$defs/graphicMaps"}},
+        "samplers":{"type":"object","propertyNames":{"$ref":"#/$defs/graphicMaps"},
+          "properties":{"normal":{"$ref":"#/$defs/normalSampler"},"clearcoatNormal":{"$ref":"#/$defs/normalSampler"},
+            "occlusion":{"$ref":"#/$defs/sampler","properties":{"intensity":{"type":"number"}},"unevaluatedProperties":false}},
+          "additionalProperties":{"$ref":"#/$defs/sampler","unevaluatedProperties":false}}
+      },
+      "unevaluatedProperties":false
+    }},
+    "physicalChannels":{"type":"object","properties":{
+      "clearcoat":{"$ref":"#/$defs/factor"},"clearcoatRoughness":{"$ref":"#/$defs/factor"},
+      "ior":{"type":"number","minimum":1},"specularIntensity":{"$ref":"#/$defs/factor"},"specularColor":{"$ref":"#/$defs/rgb"},
+      "sheen":{"$ref":"#/$defs/factor"},"sheenColor":{"$ref":"#/$defs/rgb"},"sheenRoughness":{"$ref":"#/$defs/factor"},
+      "iridescence":{"$ref":"#/$defs/factor"},"iridescenceIOR":{"type":"number","minimum":1},
+      "iridescenceThicknessMinimum":{"$ref":"#/$defs/nonnegative"},"iridescenceThicknessMaximum":{"$ref":"#/$defs/nonnegative"},
+      "transmission":{"$ref":"#/$defs/factor"},"thickness":{"$ref":"#/$defs/nonnegative"},
+      "attenuationDistance":{"$ref":"#/$defs/positive"},"attenuationColor":{"$ref":"#/$defs/rgb"}
+    }},
+    "ifcEdits":{"type":"object","additionalProperties":{
+      "$ref":"#/$defs/materialChannels","properties":{"tileSize":{"type":"number","exclusiveMinimum":0},
+        "textures":{"propertyNames":{"$ref":"#/$defs/baseMaps"}}},
+      "unevaluatedProperties":false
+    }},
+    "material":{"$ref":"#/$defs/materialChannels","properties":{"textures":{"propertyNames":{"$ref":"#/$defs/baseMaps"}}},
+      "unevaluatedProperties":false},
+    "materialChannels":{
+      "type":"object",
+      "properties":{
+        "color":{"type":"string","pattern":"^#[0-9a-fA-F]{6}$"},
+        "roughness":{"$ref":"#/$defs/factor"},
+        "metalness":{"$ref":"#/$defs/factor"},
+        "emissive":{"type":"string","pattern":"^#[0-9a-fA-F]{6}$"},
+        "emissiveIntensity":{"type":"number","minimum":0},
+        "textures":{"type":"object",
+          "additionalProperties":{"oneOf":[{"$ref":"#/$defs/id"},{"type":"null"}]}},
+        "opacity":{"$ref":"#/$defs/factor"}
+      }
+    },
+    "studyInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "position",
+        "yaw"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "position": {
+          "$ref": "#/$defs/xyz"
+        },
+        "yaw": {
+          "type": "number"
+        }
+      }
+    },
+    "references": {
+      "type":"object",
+      "required":["instance","version","ids"],
+      "additionalProperties":false,
+      "properties":{
+        "instance":{"$ref":"#/$defs/id"},
+        "version":{"$ref":"#/$defs/id"},
+        "ids":{"type":"array", "items":{"type":"string"}}
+      }
+    },
+    "selectionSet": {
+      "type":"object", "required":["id","name","groups"], "additionalProperties":false,
+      "properties":{
+        "id":{"$ref":"#/$defs/id"}, "name":{"type":"string"},
+        "subscene":{"$ref":"#/$defs/id"},
+        "groups":{"type":"array","items":{"$ref":"#/$defs/references"}}
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instance",
+        "on",
+        "equals",
+        "enabled"
+      ],
+      "if":{"properties":{"on":{"const":"input"}}},
+      "then":{"required":["channel"],"not":{"required":["property"]}},
+      "else":{"required":["property"],"not":{"required":["channel"]}},
+      "oneOf":[{"required":["color"]},{"required":["hidden"]},{"required":["opacity"]},{"required":["blink"]},{"required":["signal"]}],
+      "allOf":[
+        {"if":{"properties":{"on":{"const":"select"}}},"then":{"anyOf":[{"required":["color"]},{"required":["signal"]}]},"else":{"not":{"required":["signal"]}}},
+        {"if":{"required":["condition"],"properties":{"condition":{"enum":["gt","gte","lt","lte"]}}},"then":{"properties":{"equals":{"type":"number"}}}}
+      ],
+      "properties": {
+        "id":{"$ref":"#/$defs/id"},
+        "channel":{"type":"string"},
+        "condition":{"enum":["eq","ne","gt","gte","lt","lte"]},
+        "hidden":{"const":true},
+        "opacity":{"type":"number","minimum":0,"maximum":1},
+        "blink":{"type":"string","pattern":"^#[0-9a-fA-F]{6}$"},
+        "signal":{"type":"string"},
+        "instance": {
+          "$ref": "#/$defs/id"
+        },
+        "on": {
+          "enum": [
+            "load",
+            "select",
+            "input"
+          ]
+        },
+        "property": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "equals": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

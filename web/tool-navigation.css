@@ -1,0 +1,49 @@
+#toolNav{display:flex;align-items:center;gap:2px;white-space:nowrap}
+#toolNav [data-tool-tab]{padding:0 11px}
+#toolNav #findTool,#commandBar label{display:flex;align-items:center;gap:9px;color:var(--quiet);background:var(--input);border:1px solid var(--edge);border-radius:7px}
+#toolNav #findTool{margin-left:12px;font-size:12px;padding:0 7px 0 10px}
+#toolNav #findTool:hover,#commandBar label:focus-within{border-color:#467b79;color:var(--ink)}
+#toolNav kbd,#shapeMenu #commandBar kbd,#shapeMenu #toolList kbd{margin-left:auto;padding:1px 5px;border-radius:4px;color:var(--quiet);font:11px/16px system-ui;background:#ffffff0a}
+#shapeMenu:popover-open{row-gap:6px}
+#shapeMenu #commandBar,#shapeMenu #toolList{grid-column:1/-1}
+#shapeMenu #commandBar{position:sticky;top:-8px;padding-block:8px 4px;margin-top:-8px;background:var(--panel);z-index:1}
+#commandBar label{padding-inline:11px}
+#commandBar #toolQuery{background:none;color:var(--ink);border:0;outline:none;padding:0;height:34px;font-size:13px;min-width:0;flex:1}
+#commandBar nav{display:none}
+#shapeMenu:has(#primitiveMenu:not([hidden])) #commandBar,
+#shapeMenu:has(#toolList:not([hidden])) :is(.draw-items,.art-items){display:none}
+#shapeMenu #toolList:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px}
+#toolList :is(b,p){grid-column:1/-1}
+#shapeMenu #toolList b{padding:6px 9px 4px;color:var(--quiet)}
+#toolList button+b{border-top:1px solid var(--edge);margin-top:5px}
+#shapeMenu #toolList button{gap:10px}
+#shapeMenu #toolList button:focus-visible,#shapeMenu #toolList button.active{background:#223d40;color:var(--accent)}
+@media(max-width:1260px){
+  #toolNav [data-tool-tab]{padding:0 7px}
+  #toolNav #findTool{margin-left:4px}
+  #findTool span{display:none}
+}
+@media(max-width:1130px){
+  #toolNav [data-tool-tab]{display:none}
+  #findTool span{display:inline}
+  #commandBar nav{display:flex;align-items:center;justify-content:space-between;padding-top:5px}
+  #shapeMenu #commandBar button{min-height:28px;justify-content:center;padding-inline:5px;color:var(--quiet);font-size:12px}
+  #shapeMenu #commandBar button.active{color:var(--accent)}
+}
+@media(max-width:680px){
+  #toolNav #findTool{margin:0;padding-inline:6px;background:none;border-color:transparent}
+  #toolNav #findTool :is(kbd,span){display:none}
+}
+@media(max-width:515px){
+  #shapeMenu:popover-open{width:min(340px,94vw)}
+  #shapeMenu #toolList:not([hidden]){grid-template-columns:1fr}
+  #shapeMenu #commandBar button{padding-inline:3px}
+}
+@media(max-width:390px){
+  .top .brand,.top #status{display:none}
+}
+@media(max-width:345px){
+  .bench .top{gap:0;padding-inline:3px}
+  .bench .top #name{min-width:38px}
+  .bench .top #preview,.bench .top #save{margin-left:0}
+}

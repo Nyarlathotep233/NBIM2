@@ -1,0 +1,39 @@
+#geometryFields #editCurve{gap:8px;color:var(--accent);justify-content:flex-start;background:#243038;margin:0 0 6px;padding:8px 10px;width:100%}
+.bench #curveEditor{width:min(820px,96vw);font-size:13px}
+#curveEditor>form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#curveEditor header{gap:12px}
+#curveEditor header span,.curve-plot,.curve-row{color:var(--quiet);font-size:12px}
+#curveEditor button{gap:5px;font-size:13px;white-space:nowrap}
+#curveEditor output{color:#ffb493;font-size:12px}
+.curve-body{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.curve-body>section,.curve-plot{min-width:0}
+.curve-body :is(select,input){font:inherit;min-width:0;color:var(--ink);background:var(--input);border:1px solid var(--edge);border-radius:5px;padding:6px}
+.curve-body input[type=number]{appearance:textfield;font-variant-numeric:tabular-nums;text-align:right}
+.curve-body input::-webkit-inner-spin-button{appearance:none}
+.curve-plot>.inline{gap:9px}
+.curve-plot label{gap:4px;white-space:nowrap}
+#curveTension{width:60px}
+#curveClosed{accent-color:var(--accent)}
+#curveEditor .curve-plot>svg{display:block;pointer-events:auto;background:radial-gradient(#384550 1px,transparent 1px) 0 0 /16px 16px #10171e;touch-action:none;
+  width:100%;border:1px solid var(--edge);border-radius:6px;margin:8px 0}
+.curve-plot polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.curve-plot g{cursor:grab;fill:#c4d1dd}
+.curve-plot circle{fill:#16232c;stroke:#a9f3ec;stroke-width:2}
+.curve-plot g:hover circle{fill:var(--accent)}
+.curve-row{display:grid;grid-template-columns:19px repeat(var(--point-cols),minmax(0,1fr)) repeat(2,25px);gap:4px;align-items:center;text-align:center}
+.curve-row::before{content:attr(data-index) ""}
+.curve-body>section>.curve-row{height:32px}
+#curvePoints{overflow:auto;max-height:245px;scrollbar-gutter:stable;scrollbar-width:thin}
+#curvePoints .curve-row{padding:3px 0}
+#curvePoints button{padding:2px;min-height:26px}
+#curvePoints button svg{flex:none}
+#curvePoints+.inline{gap:4px;margin-top:8px}
+#curvePoints+.inline button{color:var(--accent)}
+@media(max-width:745px) {
+  .curve-body{grid-template-columns:minmax(0,1fr);gap:4px}
+  .curve-plot>svg{max-height:23vh}
+  .curve-plot>.inline{gap:4px;flex-wrap:wrap}
+  #curvePoints{max-height:22vh}
+  .curve-row{grid-template-columns:14px repeat(var(--point-cols),minmax(0,1fr)) repeat(2,20px)}
+  .curve-body input[type=number]{padding-inline:3px}
+}

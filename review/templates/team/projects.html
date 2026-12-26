@@ -1,0 +1,36 @@
+{% extends "team/base.html" %}
+{% block content %}
+<script type="module" src="/projects.js"></script>
+<div class="heading">
+  <h1>我的项目 <small>{{ rows.paginator.count }}</small></h1>
+  <form class="filters">
+    <select aria-label="所属企业" name="company">
+      <option value="">全部企业</option>
+      {% for c in companies %}<option value="{{ c.pk }}" {% if company == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+    <select aria-label="渲染后端" name="backend">
+      <option value="webgpu" {% if backend == "webgpu" %}selected{% endif %}>WebGPU</option>
+      <option value="webgl2" {% if backend == "webgl2" %}selected{% endif %}>WebGL2</option>
+    </select>
+    <input name="q" type="search" placeholder="项目名称或地址" aria-label="项目名称或地址" value="{{ q }}">
+    <button>筛选</button>
+  </form>
+</div>
+<div class="grid">
+  {% for member in rows %}
+    {% with p=member.project %}
+    <a href="/{% if unified %}team/{% endif %}?study=library&amp;project={{ p.pk }}&amp;backend={{ backend }}" class="project">
+      <div class="bar">
+        <span>{{ p.company.name }}</span><span class="spacer"></span>
+        <small {% if p.status == 0 %}class="active"{% endif %}>{{ p.get_status_display }}</small>
+      </div>
+      <h2>{{ p.name }}</h2>
+      <div>{{ p.address }}</div>
+      <footer>{% if member.edit %}编辑{% else %}浏览{% endif %}<span>·</span>#{{ p.id|stringformat:"s"|slice:":8" }}</footer>
+    </a>
+    {% endwith %}
+  {% empty %}
+    <p>{% if q or company %}未找到匹配项目{% else %}暂未加入项目{% endif %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

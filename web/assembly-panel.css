@@ -1,0 +1,16 @@
+.tree-row[data-assembly]{color:#c6ded9;font-weight:600}
+.tree-row[data-assembly] .tree-label>svg{color:#80c9b8}
+.bench .tree-label[draggable]{cursor:grab}
+.bench .tree-label[draggable]:active{cursor:grabbing}
+#assemblyExit{flex:none;padding:9px;border-radius:6px;margin:6px 10px 12px;border:1px dashed #47675f;color:#aedbd1;font-size:12px;text-align:center}
+#tree .tree-row.receiving,#assemblyExit.receiving{background:#25443f;box-shadow:inset 0 0 0 1px #60d8bd}
+#objectMenu{margin:0;position:fixed;inset:auto;padding:5px;background:#1c242d;color:var(--ink);border:1px solid #39434f;border-radius:9px;box-shadow:0 10px 32px #0a0f1a66;width:min(218px,94vw);max-height:90vh;overflow:auto}
+#objectMenu button{width:100%;justify-content:flex-start;min-height:32px}
+#objectMenu kbd{margin-left:auto;color:var(--quiet);font:11px "Segoe UI",sans-serif;white-space:nowrap}
+#objectMenu select{width:calc(100% - 8px);margin:4px;background:var(--input);border:1px solid var(--edge);border-radius:4px;color:#c4d2da;padding:6px;font-size:12px}
+.bench .assembly-actions{padding:0 13px 14px;gap:4px}
+.bench .assembly-actions button:first-child{border:1px solid #394651;color:#dbe9f0;padding:0 12px}
+.scope-summary{margin:0 16px 12px;font-size:12px;line-height:1.8;color:var(--quiet)}
+.bench .assembly-actions~.pose .coordinate{min-width:min(100%,calc(25px + var(--digits) * .9ch))}
+.assembly-actions~.pose .coordinate .handle{width:19px}
+.assembly-actions~.pose .coordinate:has([data-axis="6"]) .handle{color:#a8c3d2}

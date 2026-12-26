@@ -1,0 +1,197 @@
+// Real NYC Open Data footprints, streets and monuments, with explicit test heights/weights.
+// The imported drawing is not a claim about the elevation or location of DigitalHub.
+import {spawnSync} from 'node:child_process'
+import {readFile} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+import {base,workspace,ready,frames,monitor,result,out,size,shot} from './browser.mjs'
+
+const records=async key=>JSON.parse(await readFile('.lab/samples/vectors/'+key+'.geojson','utf8')).features
+const boundary=(await records('blocks'))[1].geometry.coordinates[0][0].slice(0,-1).map(p=>[...p,2.4])
+const route=(await records('streets'))[38].geometry.coordinates[0].map((p,i)=>[...p,4+i/10])
+const heat=(await records('monuments')).map(({geometry:g},i)=>[...g.coordinates,0,(i+1)*.125])
+const beams=boundary.map(([x,y,h],i)=>[x,y,h,x,y,h+6+i,'#f3b54b'])
+function python(name,...args){
+  const cmd=spawnSync(process.env.PYTHON||'.venv/Scripts/python.exe',['-X','utf8','-m','checks.'+name,...args],{encoding:'utf8'})
+  assert.equal(cmd.status,0,cmd.stderr)
+  return cmd.stdout.trim()
+}
+const enu=python('heat_points').split(/\r?\n/).slice(1).map(s=>s.split(',').map(Number))
+const browser=await chromium.launch({channel:'chrome'})
+for(const backend of process.env.BACKEND?[process.env.BACKEND]:['webgpu','webgl2']){
+  const p=await browser.newPage({viewport:size,locale:'zh-CN'})
+  const {issues,network}=monitor(p),passed=[]
+  p.setDefaultTimeout(9000)
+  const dir=await out((process.env.RUN||'geo-drawing')+'/'+backend)
+  const report={backend,issues,network,passed}
+  const el=k=>p.locator('#'+k)
+  const click=async(...keys)=>{for(const k of keys)await el(k).click();await frames(p)}
+  const choose=()=>el('pointSpace').selectOption('geo')
+  const create=async kind=>{await click('createShape','add-'+kind,'shapeImport');await choose()}
+  const paste=async(rows,append=false)=>{
+    await el('pathCoords').fill(typeof rows==='string'?rows:JSON.stringify(rows))
+    await p.locator('.path-actions [value='+(append?'append':'replace')+']').click()
+    await frames(p)
+  }
+  const message=()=>p.locator('dialog.path-dialog output').innerText()
+  const csv=async()=>{
+    const down=p.waitForEvent('download')
+    await click('exportPoints')
+    return (await readFile(await (await down).path(),'utf8')).trim()
+  }
+  const delta=(a,b)=>{
+    assert.equal(a.length,b.length)
+    return Math.max(...a.map((row,i)=>{
+      assert.equal(row.length,b[i].length)
+      return Math.max(...row.map((n,k)=>Math.abs(n-b[i][k])))
+    }))
+  }
+  try{
+    const made=p.waitForResponse(r=>r.url()===base+'/api/workspaces')
+    await workspace(p,'DigitalHub2',backend)
+    await create('line')
+    await paste(route)
+    assert.match(await message(),/原点/)
+    assert.deepEqual(JSON.parse(await el('pathCoords').inputValue()),route)
+    await click('pathDismiss','cancelShape')
+    python('map_registry',(await (await made).json()).project,'--vectors')
+    await p.reload()
+    await ready(p)
+    await click('assets','createMap')
+    await el('mapSource').selectOption({label:'GEOJSON　下城 · 街区'})
+    await p.waitForFunction(()=>/247 个要素/.test(document.querySelector('#mapSummary').textContent))
+    for(const [k,n] of Object.entries({longitude:-74.008,latitude:40.7085,height:0}))await el('map-'+k).fill(String(n))
+    await el('vHeight').fill('-1')
+    await el('vColor').fill('#414e5e')
+    await click('applyMap')
+    await el('mapDialog').waitFor({state:'hidden'})
+    await create('trail')
+    await paste([route[0],[100,93,0]])
+    assert.match(await message(),/第 2 点.*范围/)
+    await paste(route.slice(0,4))
+    await click('shapeImport')
+    await choose()
+    await paste(route.slice(4),true)
+    await click('shapeImport')
+    const xyz=await csv()
+    assert(xyz.startsWith('X,Y,Z'))
+    await choose()
+    const copy=await csv()
+    assert(copy.startsWith('经度,纬度,椭球高'))
+    report.csvError=delta(copy.split(/\r?\n/).slice(1).map(r=>r.split(',').map(Number)),route)
+    assert(report.csvError<.00001)
+    await el('pointSpace').selectOption('xyz')
+    await paste(copy)
+    assert.match(await message(),/第 1 行/)
+    await choose()
+    await paste(copy)
+    await click('applyShape')
+    passed.push('原点缺失、纬度越界和文件列头不符时保留原文，真实道路替换、追加、双坐标导出及重读')
+    await create('water')
+    await el('pointLevel').fill('1.375')
+    await el('pathCoords').fill(JSON.stringify(boundary))
+    await p.setViewportSize({width:390,height:780})
+    await frames(p)
+    await shot(p,dir,'plane')
+    assert(await el('pointLevel').isVisible())
+    assert(await p.locator('dialog.path-dialog').evaluate(e=>e.clientWidth>200 && e.scrollWidth<=e.clientWidth+1))
+    await paste(boundary)
+    await click('applyShape')
+    await p.setViewportSize(size)
+    await frames(p)
+    await create('batch')
+    await paste(beams)
+    await click('shapeImport')
+    await choose()
+    const exported=await csv()
+    assert(exported.includes('顶椭球高') && exported.includes('#f3b54b'))
+    await paste(exported)
+    await click('applyShape')
+    await click('createShape','add-heatmap')
+    await el('heat-base').fill('.75')
+    await el('heat-radius').fill('100')
+    await el('heat-high').fill('6.75')
+    await click('shapeImport')
+    await choose()
+    assert.equal(await el('pointLevel').inputValue(),'0.75')
+    await paste(heat)
+    await click('applyShape')
+    passed.push('显式工作面、拉伸体两端高程与颜色 CSV、原始权重和基准面')
+    await el('hierarchy').click()
+    await p.locator('#tree .model-row').filter({hasText:'DigitalHub2'}).locator('.tree-label').click()
+    await click('behaviors','spatialRules','newArea','gateImport')
+    await choose()
+    await paste(boundary)
+    await el('watchScope').selectOption('root')
+    await p.locator('#gateWatch [aria-label=使用当前选择]').click()
+    await p.getByLabel('添加进入动作',{exact:true}).selectOption('signal')
+    await p.getByLabel('进入信号名',{exact:true}).fill('check-boundary')
+    await click('gateApply')
+    await p.locator('.gate-item').waitFor()
+    await click('timeline','newPath','pathImport')
+    await choose()
+    await el('pointFile').setInputFiles({name:'route.csv',mimeType:'text/csv',buffer:Buffer.from(copy)})
+    await p.waitForFunction(()=>document.querySelector('#pathCoords').value.startsWith('经度'))
+    await p.locator('.path-actions [value=replace]').click()
+    await click('finishPath')
+    await el('motionTime').waitFor()
+    await click('timeline')
+    await el('mapFit0').click()
+    await frames(p)
+    await shot(p,dir,'scene')
+    const save=p.waitForResponse(r=>r.url().endsWith('/scenes')&&r.request().method()==='POST')
+    await click('save')
+    const r=await save
+    assert.equal(r.status(),201,await r.text())
+    const {id,document:doc}=await r.json()
+    assert.deepEqual(r.request().postDataJSON(),doc)
+    const shape=kind=>doc.shapes.find(s=>s.kind===kind)
+    assert.equal(shape('water').points.length,boundary.length)
+    assert(shape('water').points.every(q=>q[1]===1.375))
+    assert.equal(shape('batch').members.length,beams.length)
+    assert.deepEqual(shape('heatmap').weights,heat.map(q=>q[3]))
+    assert.equal(shape('heatmap').points.length,enu.length)
+    assert(shape('heatmap').points.every(q=>q[1]===.75))
+    report.projError=Math.max(...shape('heatmap').points.map(([x,,z],i)=>Math.hypot(x-enu[i][0],z-enu[i][1])))
+    assert(report.projError<.00001)
+    assert(delta(shape('trail').points,doc.motions[0].points)<.00001)
+    assert.equal(doc.triggers[0].region.points.length,boundary.length)
+    passed.push('范围触发器与路径动画、保存请求和业务回读，54 个真实纪念物与独立 PROJ 对照')
+    await p.reload()
+    await ready(p)
+    await click('preview')
+    await ready(p,'preview')
+    await click('moviePlay')
+    await frames(p)
+    await p.goto(base+'/?study=library')
+    await ready(p,'library')
+    const sdk=await p.evaluate(async({id,backend})=>{
+      const api=await import('/assets/sdk.js')
+      const canvas=document.createElement('canvas')
+      canvas.style.cssText='width:960px;height:640px'
+      document.body.replaceChildren(canvas)
+      const v=await api.connect(canvas,(await api.projects())[0].project_id,backend)
+      const doc=(await v.scene(id)).document
+      await v.open(doc)
+      await v.spatialReady(doc.spatial.maps[0].id)
+      const geo=p=>{
+        const {longitude,latitude,height}=v.geoPoint(p)
+        return [longitude,latitude,height]
+      }
+      const data={path:doc.motions[0].points.map(geo),gate:doc.triggers[0].region.points.map(geo),
+        beams:doc.shapes.find(s=>s.kind==='batch').members.map(m=>[...geo(m.bottom),...geo(m.top)])}
+      v.dispose()
+      return data
+    },{id,backend})
+    report.sdkError=Math.max(delta(sdk.path,route),delta(sdk.gate,boundary),delta(sdk.beams,beams.map(q=>q.slice(0,6))))
+    assert(report.sdkError<.00001)
+    passed.push('重开、预览播放、独立 SDK 读取并核对路径、区域、拉伸体双端经纬和椭球高')
+    assert.deepEqual(issues.filter(s=>!s.includes('powerPreference')),[])
+    console.log(backend,passed.length,report.projError,report.sdkError)
+  }catch(e){
+    await shot(p,dir,'failure')
+    console.error(passed,issues)
+    throw e
+  }finally{await result(dir,report);await p.close()}
+}
+await browser.close()

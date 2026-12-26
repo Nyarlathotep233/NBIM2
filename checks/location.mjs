@@ -1,0 +1,201 @@
+// The local NYC Open Data service runs via python -m checks.vector_service.
+import assert from 'node:assert/strict'
+import {spawnSync} from 'node:child_process'
+import {chromium} from 'playwright'
+import {base,workspace,ready,size,frames,out,monitor,result,shot,input} from './browser.mjs'
+
+const python=process.env.PYTHON||'.venv/Scripts/python.exe'
+const data=spawnSync(python,['-m','checks.vector_points'])
+assert.equal(data.status,0,data.stderr.toString())
+const [lon,lat,,ids]=JSON.parse(data.stdout.toString()).roads.find(r=>r[3].length>1)
+const browser=await chromium.launch({channel:'chrome'})
+for(const backend of process.env.BACKEND?[process.env.BACKEND]:['webgpu','webgl2']){
+  const dir=await out((process.env.RUN||'locations')+'/'+backend)
+  const p=await browser.newPage({viewport:size,locale:'zh-CN'})
+  p.setDefaultTimeout(10000)
+  const {issues,network}=monitor(p)
+  const log={backend,issues,network,passed:[]}
+  const click=async s=>{await p.click(s);await frames(p)}
+  const go=async mode=>{await click('#views');await click('#searchPosition');await click('[data-source='+mode+']')}
+  const put=async (root,values)=>{
+    for(const [i,n] of values.entries())await p.locator(root+' input').nth(i).fill(String(n))
+  }
+  const read=s=>p.locator(s+' input').evaluateAll(inputs=>inputs.map(e=>e.valueAsNumber))
+  const text=s=>p.innerText(s)
+  const match=async n=>p.waitForFunction(n=>document.querySelector('#locationCount')?.textContent?.startsWith(n+' 项'),n)
+  try{
+    const made=p.waitForResponse(r=>r.url()===base+'/api/workspaces')
+    await workspace(p,'empty',backend)
+    const {project}=await (await made).json()
+    await go('geo')
+    await put('#locationGeo',[lon,lat,.5])
+    await click('#goLocation')
+    assert.match(await text('#locationDialog output'),/原点/)
+    assert.deepEqual(await read('#locationGeo'),[lon,lat,.5])
+    await click('[data-source=xyz]')
+    await put('#locationXYZ',[86.125,6.75,-2.123456])
+    await click('#goLocation')
+    assert.match(await text('#locationInfo'),/86.125/)
+    await click('#resumeLocation')
+    await click('#locationAnchor')
+    assert.deepEqual(await read('#locationXYZ'),[86.125,6.75,-2.123456])
+    await click('#cancelLocation')
+    log.passed.push('无地理原点时保留经纬度并如实失败，场景 XYZ 定位读回原精度')
+    const reg=spawnSync(python,['-m','checks.map_registry',project,'--vectors'])
+    assert.equal(reg.status,0,reg.stderr.toString())
+    await p.goto(base+'/?empty&backend='+backend)
+    await ready(p)
+    await click('#assets')
+    for(const [j,label] of ['SHP　下城 · 道路中心线','KML　下城 · 纪念物'].entries()){
+      await click(j?'#moreMap':'#createMap')
+      await p.selectOption('#mapSource',{label})
+      await p.waitForFunction(()=>/个要素/.test(document.querySelector('#mapSummary').textContent))
+      if(!j){
+        await p.fill('#vHeight','.5')
+        await p.fill('#vWidth','6')
+        await click('#mapCentre')
+      }else await p.selectOption('#vLabel','name')
+      await click('#applyMap')
+      await p.waitForSelector('#mapDialog',{state:'hidden'})
+    }
+    await click('#toolNav [data-tool-tab=space]')
+    await click('[data-tool=searchPosition]')
+    await match(1146)
+    await click('#nextLocations')
+    assert.match(await text('#locationCount'),/第 2 页/)
+    await click('#priorLocations')
+    const featured=p.locator('.location-result')
+    assert.equal(await featured.count(),24)
+    const requests=network.length
+    await p.selectOption('#locationField','name')
+    await p.fill('#locationQuery','NoSuchRecord')
+    assert.match(await text('#locationCount'),/未找到/)
+    await p.fill('#locationQuery','Addams JANE')
+    await match(1)
+    await click('.location-result summary')
+    assert.match(await text('.location-result dl'),/Jane Addams Memorial/)
+    await shot(p,dir,'filter')
+    assert.equal(network.slice(requests).filter(r=>r[1].includes('/maps/')).length,0)
+    await click('.location-result button')
+    assert.match(await text('#locationInfo'),/Jane Addams Memorial/)
+    await click('#resumeLocation')
+    assert.equal(await p.inputValue('#locationQuery'),'Addams JANE')
+    await match(1)
+    await p.selectOption('#locationLayer',{label:'下城 · 道路中心线'})
+    assert.equal(await p.inputValue('#locationField'),'')
+    await p.fill('#locationQuery','')
+    await match(1092)
+    await p.selectOption('#locationField','physicalid')
+    await p.fill('#locationQuery',ids[0])
+    await match(1)
+    await click('.location-result button')
+    await click('#returnLocation')
+    log.passed.push('1092 SHP 线路和 54 KML 点，字段/词组/分页、定位返回，无额外地图请求')
+    await click('#views')
+    await click('#ortho')
+    await input(p,'#lens',125)
+    await click('.directions button:nth-child(3)')
+    await go('geo')
+    await put('#locationGeo',[lon,lat,.5])
+    await click('#goLocation')
+    const point=await text('#locationInfo')
+    assert.match(point,/0.500 m/)
+    await shot(p,dir,'geo')
+    await click('#resumeLocation')
+    await click('#locationAnchor')
+    const measured=await read('#locationGeo')
+    assert(Math.abs(measured[0]-lon)<1e-8 && Math.abs(measured[1]-lat)<1e-8 && Math.abs(measured[2]-.5)<1e-5)
+    await click('#cancelLocation')
+    const center=async()=>{
+      await frames(p)
+      const b=await p.locator('canvas[aria-label=三维视口]').boundingBox()
+      await p.mouse.click(Math.round(b.x+b.width/2),Math.round(b.y+b.height/2))
+      await p.locator('#featureIndex').waitFor()
+      const get=()=>p.locator('#vectorCard dd').first().textContent()
+      const seen=[await get()]
+      await click('#nextFeature')
+      seen.push(await get())
+      await click('#prevFeature')
+      assert.equal(await get(),seen[0])
+      assert.deepEqual(seen.sort(),ids.map(String).sort())
+    }
+    await center()
+    await shot(p,dir,'coincident')
+    await click('#closeFeature')
+    await click('#mapToggle0')
+    await go('features')
+    await p.fill('#locationQuery','')
+    await match(54)
+    await click('#cancelLocation')
+    await click('#undo')
+    await go('features')
+    await match(1146)
+    await click('#cancelLocation')
+    const saving=p.waitForResponse(r=>r.url().endsWith('/scenes')&&r.request().method()==='POST')
+    await click('#save')
+    const response=await saving
+    assert.equal(response.status(),201,await response.text())
+    const {id,document:doc}=await response.json()
+    assert(!Object.hasOwn(doc,'feature'))
+    await p.reload()
+    await ready(p)
+    await click('#preview')
+    await ready(p,'preview')
+    await go('features')
+    await match(1146)
+    await p.setViewportSize({width:390,height:730})
+    await frames(p)
+    const overflow=await p.locator('#locationDialog').evaluate(d=>d.scrollWidth-d.clientWidth)
+    assert.equal(overflow,0)
+    await shot(p,dir,'slim')
+    await p.setViewportSize(size)
+    await click('#cancelLocation')
+    await center()
+    log.passed.push('WGS84 定位回读、GEOS 重合线点击轮选、隐藏与撤销、保存重开预览和窄屏')
+    await p.goto(base+'/?study=library')
+    await ready(p,'library')
+    log.sdk=await p.evaluate(async({backend,id})=>{
+      const sdk=await import('/assets/sdk.js')
+      const c=document.createElement('canvas')
+      c.style.cssText='width:980px;height:650px'
+      document.body.replaceChildren(c)
+      const v=await sdk.connect(c,(await sdk.projects())[0].project_id,backend)
+      const doc=(await v.scene(id)).document
+      await v.open(doc)
+      const [r,m]=doc.spatial.maps
+      await Promise.all([v.spatialReady(r.id),v.spatialReady(m.id)])
+      const query={text:'Addams jane',field:'name'}
+      const item=v.queryFeatures(m.id,query).rows[0]
+      item.feature.properties.name='a new value'
+      item.min[1]+=20
+      const {rows:[original],total}=v.queryFeatures(m.id,query)
+      v.focusArea(original.min,original.max)
+      const geo=v.geoPoint(v.view().target)
+      const page=v.queryFeatures(r.id,{offset:1088,limit:8})
+      v.apply({...doc,spatial:{...doc.spatial,maps:[r]}})
+      let message=''
+      try{v.queryFeatures(m.id,query)}catch(e){message=e.message}
+      v.dispose()
+      return {geo,total,name:original.feature.properties.name,tail:page.rows.length,message}
+    },{backend,id})
+    assert.equal(log.sdk.total,54)
+    assert.equal(log.sdk.name,'Jane Addams Memorial')
+    assert.equal(log.sdk.tail,4)
+    const [x,y]=JSON.parse(data.stdout.toString()).monuments.find(m=>String(m[2])==='6')
+    assert(Math.abs(x-log.sdk.geo.longitude)<1e-8 && Math.abs(y-log.sdk.geo.latitude)<1e-8)
+    assert.match(log.sdk.message,/图层/)
+    assert.deepEqual(issues.filter(s=>!s.includes('powerPreference')),[])
+    assert(network.every(r=>r[2]<400))
+    log.passed.push('独立 SDK 查询分页、实际地理点核对、返回对象隔离和图层移除不留旧值')
+    console.log(backend,log.passed,log.sdk)
+  }catch(e){
+    log.error=e.stack
+    await shot(p,dir,'error').catch(()=>{})
+    console.error(e.stack.slice(0,560),issues.slice(-3),log.passed)
+    process.exitCode=1
+  }finally{
+    await result(dir,log)
+    await p.close()
+  }
+}
+await browser.close()

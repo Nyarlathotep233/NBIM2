@@ -1,0 +1,16 @@
+#beamDialog{width:min(440px,95vw)}
+#beamDialog .binding{padding:14px 0 0}
+#beamDialog .binding label{font-size:12px;color:var(--quiet)}
+#beamDialog select{width:100%;margin:6px 0 14px;text-overflow:ellipsis}
+#beamDialog .inline{padding:0;gap:6px;flex-wrap:wrap}
+#beamDialog .inline button{flex:none}
+#beamDialog .binding [hidden]{display:none}
+#beamDialog output{display:block;min-height:24px;padding:6px 0;font-size:12px;color:#ffb3a1}
+#beam-edit{display:grid;justify-items:start;justify-content:stretch;grid-template-columns:minmax(0,1fr);gap:5px;background:#222d39;border:1px solid #344250;height:auto;text-align:left;padding:10px 12px;line-height:1.45}
+#beam-edit:hover{border-color:var(--accent)}
+#beam-edit>span{display:flex;align-items:center;gap:6px;max-width:100%}
+#beam-edit svg{flex:none;color:var(--accent)}
+#beam-edit small{width:100%;overflow-wrap:anywhere;white-space:normal;font-size:11px;color:var(--quiet)}
+.tag-fields .beam-number input{flex:0 1 54%;margin-left:auto}
+.beam-number small{text-align:center}
+#beam-match{font-size:12px;font-weight:400}

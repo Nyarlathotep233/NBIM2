@@ -1,0 +1,5 @@
+{$NBIM2_PUBLIC_HOST} {
+    @team path /login/* /platform/* /projects/* /logout/* /password/* /manage/* /portal.css /projects.js /team/*
+    reverse_proxy @team 127.0.0.1:7418
+    reverse_proxy 127.0.0.1:7416
+}

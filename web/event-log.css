@@ -1,0 +1,38 @@
+.foot #eventToggle{font-size:12px;gap:5px;min-width:0}
+#eventToggle strong:not(:empty){color:var(--accent);font-size:11px;font-weight:500}
+#eventToggle .last-event{color:#c6d5dd;max-width:26vw;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#eventLog{grid-area:events;min-width:0;background:var(--panel);border-top:1px solid #36424d;font-size:12px}
+.bench.preview #eventLog{display:none}
+#eventLog .log-bar{padding:3px 12px;gap:8px}
+#eventLog .log-bar button{padding:0 6px;font-size:12px;min-height:25px}
+#eventLog .log-bar>svg,#eventLog .log-entry strong{color:var(--accent);font-weight:500}
+#logRange{font-size:11px;color:var(--quiet)}
+#eventLog .log-scroll{height:min(168px,19dvh);overflow:auto;background:#12171d;user-select:text}
+.with-timeline #eventLog .log-scroll{height:min(116px,13dvh)}
+#eventLog :is(.log-head,.log-entry){display:grid;min-width:735px;grid-template-columns:50px 98px minmax(80px,1fr) minmax(85px,1.1fr) minmax(96px,1.3fr) minmax(80px,1fr) minmax(186px,2fr);gap:12px;align-items:baseline;padding:5px 14px;overflow-wrap:anywhere}
+#eventLog .log-head{position:sticky;top:0;background:#222932;color:#a7b8c6;font-size:11px}
+#eventLog .log-entry{border-bottom:1px solid #25313a}
+#eventLog .log-entry:hover{background:#19232c}
+#eventLog code{display:block;color:var(--quiet);font-size:11px}
+#eventLog time,#eventLog .log-entry span:first-child{color:#99adbb;font:12px Consolas,monospace}
+@media(max-width:1030px){#eventToggle .last-event{display:none}}
+@media(max-width:750px){
+ #eventLog .log-head{display:none}
+ #eventLog .log-entry{grid-template-columns:minmax(0,1fr) minmax(94px,1fr) minmax(0,1fr);min-width:0;gap:3px 9px;padding:6px 10px}
+ #eventLog .log-entry :nth-child(-n+3){color:var(--quiet);font-size:11px}
+ #eventLog .log-entry :nth-child(3),#eventLog .log-entry :nth-child(6){text-align:right}
+ #eventLog .log-entry>span:last-child{grid-column:1/-1;color:#b4c2d1}
+ #eventLog code{display:inline;margin-left:7px;font-size:11px}
+}
+@media(max-width:510px){
+ .bench .foot #timeline,.bench .foot #eventToggle{padding-inline:3px;gap:3px}
+ .bench .foot #timeline{font-size:0;gap:0}
+ .bench .foot #eventToggle>span{display:none}
+ .bench .foot button#saveReceipt{padding:0 3px;gap:2px;font-size:11px}
+ .bench .foot #saveReceipt svg,.foot #backend+.line+span{display:none}
+ #eventLog .log-bar{gap:3px;padding-inline:6px}
+}
+@media(max-width:370px){
+ .bench footer.foot{gap:2px;padding-inline:4px}
+ .bench .foot #backend{gap:4px}
+}

@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#202934;color:#ecf3fa;font:13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}
+main,canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+canvas{display:block;touch-action:none;outline:none}
+main>.nbim-widgets{--widget-inset:72px 16px 92px}
+@media(max-width:600px){main>.nbim-widgets{--widget-inset:64px 10px min(160px,26vh)}}
+.glass{background:#111b27ed;border:1px solid #eefaff26;border-radius:10px;box-shadow:0 4px 14px #0b1a2933}
+button,select{font:inherit;color:inherit;border:0;background:transparent;min-height:32px;border-radius:6px;cursor:pointer;padding:0 9px;display:grid;place-content:center}
+button:hover,nav select:hover{background:#42556499;color:#80ffdf}
+button[aria-pressed=true]{background:#60dcc225;color:#6cf2d4}
+button:focus-visible,select:focus-visible{outline:2px solid #69dbc6}
+select{max-width:min(210px,70vw);text-overflow:ellipsis;background-color:transparent;padding-left:12px}
+option{background:#1d2835}
+header,nav,footer,#brand,#animation,#pick,#fault{display:flex;align-items:center;gap:6px}
+header,footer{position:fixed;inset:16px 16px auto;pointer-events:none;justify-content:space-between}
+header>*,footer>*{pointer-events:auto}
+#brand{min-width:0;padding:8px 14px;gap:13px;font-weight:700;font-size:14px}
+#brand b{color:#66e8cc}
+h1{border-left:1px solid #fff3;padding-left:13px;font-size:14px;font-weight:500;margin:0}
+#engine{font-size:12px;padding:0 8px;min-height:37px;color:#d5e5ef}
+footer{inset:auto 14px 18px;flex-direction:column;gap:10px}
+nav{padding:5px;gap:2px;flex-wrap:wrap;justify-content:center;max-width:100%}
+#animation{border-left:1px solid #fff3;margin:0 4px;padding-left:5px;gap:3px;max-width:100%}
+#motions{min-width:60px;max-width:min(205px,46vw)}
+#play{background:#60dcc2;color:#0f2b28}
+#pick{gap:4px;padding:5px 6px 5px 15px;max-width:min(100%,570px)}
+#pick>div{min-width:0;margin-right:6px}
+#pick small{color:#a6b6c7;user-select:text}
+h1,strong,small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#loading,#fault{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:90vw}
+#loading,#signal{padding:10px 16px}
+#signal{max-width:100%;overflow-wrap:anywhere;max-height:25vh;overflow:auto}
+#fault{background:#4d2625;color:#ffe1d9;padding:6px 6px 6px 15px;max-height:65vh;overflow:auto;overflow-wrap:anywhere}
+.player.photo :is(header,footer,.scene-note,#sheet){display:none}
+#sheet{position:absolute;inset:0 auto 0 0;width:38%}
+.player:not(.photo):has(#sheet:not([hidden])) main{inset-inline:38% 0;width:auto}
+@media(max-width:720px){
+  #sheet{inset:0 0 auto;width:100%;height:42%}
+  .player:not(.photo):has(#sheet:not([hidden])) main{inset:42% 0 0;height:auto}
+}
+@media(max-width:600px){
+  header{inset:10px 10px auto}
+  footer{inset:auto 8px 10px}
+  #brand{padding-inline:11px}
+  nav select{max-width:32vw;padding-inline:5px}
+  .player main .scene-note>div{max-width:calc(50vw - 20px)}
+  .scene-note button{padding-inline:6px}
+  #animation{border-left:none;padding-left:0}
+  #pick small{font-size:11px}
+}

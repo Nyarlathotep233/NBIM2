@@ -1,0 +1,58 @@
+.bench #sourceCatalog[open]{width:min(984px,96vw);height:min(735px,92dvh);max-height:92dvh;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.catalog-top{padding:12px 16px;border-bottom:1px solid var(--edge)}
+.catalog-top h3{display:flex;align-items:center;gap:9px;font-size:15px}
+.catalog-top h3 svg,#sourceCatalog button[aria-pressed=true],#sourceCatalog .lit{color:var(--accent)}
+#sourceCatalog select,#catalogFind{min-width:0;max-width:100%;color:var(--ink);border:1px solid var(--edge);border-radius:5px;background:var(--input);padding:6px 8px;text-overflow:ellipsis;font-size:12px}
+#sourceCatalog #catalogModel{max-width:45%;flex:0 1 278px}
+#catalogContent{flex:1;display:grid;grid-template-columns:28% minmax(0,1fr);min-height:0}
+.catalog-index,#catalogDetail{display:flex;flex-direction:column;min-height:0;min-width:0}
+.catalog-index{padding:14px 10px;gap:11px;background:#151a21;border-radius:0 0 0 11px;border-right:1px solid var(--edge)}
+.catalog-index #relatedOnly{accent-color:var(--accent);font-size:12px;cursor:pointer}
+.catalog-index .search{margin:0}
+#catalogList,.record-scroll{flex:1;overflow:auto;overscroll-behavior:contain}
+#catalogList button,#catalogMembers button{text-align:left;display:grid;justify-content:start;grid-template-columns:minmax(0,1fr);gap:4px;width:100%;padding:9px 10px}
+#catalogList button[aria-pressed=true]{background:#1b3a3a}
+#sourceCatalog small,#sourceCatalog output,#sourceCatalog code,.drawing-bar{color:var(--quiet);font-size:12px}
+#sourceCatalog code,#sourceCatalog dd{user-select:text}
+#sourceCatalog .catalog-pages{justify-content:center}
+#catalogMembers button{grid-template-columns:minmax(0,1fr) minmax(100px,34%) 16px;padding:6px 5px;gap:7px}
+#catalogMembers svg{color:var(--quiet)}
+.record-caption,.record-use{padding:10px 16px;flex-wrap:wrap}
+.record-caption{display:flex;align-items:center;justify-content:space-between;overflow-wrap:anywhere;color:var(--accent);min-height:46px}
+.record-use{border-top:1px solid var(--edge)}
+.record-scroll{padding:0 16px 12px}
+.record-source{background:var(--raised);border-radius:7px;padding:10px 14px;font-size:12px;line-height:1.75;overflow-wrap:anywhere;max-height:36vh;overflow:auto}
+.record-source summary{color:var(--quiet);cursor:pointer}
+.record-source article{padding-top:9px;margin-top:9px;border-top:1px solid #39434f}
+.record-source b{display:block;color:var(--accent);font-weight:500}
+.record-source dl{display:grid;grid-template-columns:minmax(10ch,32%) minmax(0,1fr);gap:3px 9px;margin:4px 0}
+.record-source dt{color:var(--quiet)}
+.record-source dd{margin:0}
+.record-filters{padding:12px 0;flex-wrap:wrap}
+.record-filters>*{flex:1 1 130px}
+#catalogSheet:not(:empty){position:relative;border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin-bottom:10px}
+#catalogSheet svg[role=img]{display:block;width:100%;height:min(42vh,340px);background:#10161c;touch-action:none;pointer-events:auto;cursor:grab}
+#catalogSheet svg[role=img]:active{cursor:grabbing}
+#catalogSheet svg[role=img] path{fill:none;stroke:#d3dfe9;stroke-width:1.45;cursor:pointer}
+#catalogSheet svg[role=img] path.lit{stroke:var(--accent);stroke-width:3}
+#catalogSheet output:not(:empty){position:absolute;left:8px;bottom:8px;background:#1e2630ed;padding:6px 8px;max-width:94%;pointer-events:none;overflow-wrap:anywhere}
+#catalogSheet p{font-size:12px;color:#ecb578;padding:5px 10px}
+.drawing-bar{padding:4px 8px;flex-wrap:wrap;gap:4px}
+.bench #browseSource{color:var(--accent);min-height:25px;padding:0 6px;margin-left:auto;font-size:12px}
+#browseSource+#switchInstance{margin-left:0}
+@media(max-width:680px){
+  .bench #sourceCatalog[open]{height:95dvh;max-height:95dvh}
+  .catalog-top{flex-wrap:wrap;padding:8px}
+  #sourceCatalog #catalogModel{order:2;max-width:100%;flex:1 0 100%}
+  #catalogContent{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .catalog-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px;gap:5px}
+  .catalog-index #relatedOnly,#catalogList,.catalog-index .catalog-pages{grid-column:1/-1}
+  #catalogList{display:flex}
+  #catalogList button{width:146px}
+  #catalogSheet svg[role=img]{height:32vh}
+  .record-source{max-height:none}
+  .record-scroll{padding:0 10px}
+  .record-use{padding:7px 10px;gap:5px}
+  .record-use small{flex-basis:100%}
+  .record-caption{padding:6px 12px;min-height:30px}
+}

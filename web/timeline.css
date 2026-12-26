@@ -1,0 +1,156 @@
+.foot #timeline{font-size:12px;gap:6px;padding:0 7px}
+.foot #timeline svg{width:14px;height:14px}
+.preview #timelinePanel{display:none}
+#timelinePanel{
+  --track-width:clamp(202px,19.2vw,312px);
+  grid-area:timeline;
+  background:var(--panel);
+  border-top:1px solid #3a4551;
+  min-width:0;
+}
+#timelinePanel .transport,.track-create,.transport-main,#movie{
+  display:flex;align-items:center;gap:3px;white-space:nowrap;min-width:0
+}
+#timelinePanel .transport{padding-right:10px;min-height:42px}
+#timelinePanel .transport-main{flex:1;padding:0 6px;overflow:auto}
+#timelinePanel .transport button,#movie button{min-height:28px;font-size:12px;gap:6px;padding:0 7px}
+#timelinePanel .track-create{flex:none;width:var(--track-width);padding:0 9px}
+#timelinePanel .track-create button{background:#242d37;color:#e2eaf0;padding:0 clamp(5px,calc(3vw - 24px),12px)}
+#timelinePanel .track-create button:hover{background:#31414f}
+#timelinePanel #playMotion,#moviePlay{color:var(--accent)}
+#timelinePanel.empty-tracks .transport-main{display:none}
+#timelinePanel .clock{color:var(--quiet);border-radius:5px;background:#10161d;border:1px solid #32404e;margin:0 7px;padding:0 8px 0 0;font-size:12px}
+#timelinePanel .clock input{border:0;background:none;color:var(--ink);width:77px;text-align:right;height:26px;padding:0 7px}
+#timelinePanel .clock input::-webkit-inner-spin-button{appearance:none}
+#timelinePanel #motionTitle{color:var(--quiet);font-size:12px}
+#drawingArea{display:grid;grid-template-columns:var(--track-width) minmax(0,1fr);height:clamp(79px,16vh,169px);background:#141a21;border-top:1px solid var(--edge)}
+.track-titles{display:grid;grid-template-rows:28px minmax(0,1fr);min-height:0;min-width:0;border-right:1px solid #36414d}
+.track-header{background:#191f27;padding:0 8px 0 16px;color:var(--quiet);font-size:12px;gap:3px;white-space:nowrap}
+#timelinePanel .track-header button{gap:4px;font-size:12px;min-height:24px;padding:0 5px}
+#timelinePanel .track-header button svg{width:14px}
+#trackList{overflow:auto;padding-bottom:10px}
+#trackList button{height:31px;width:100%;margin-bottom:1px;justify-content:flex-start;font-size:12px;padding:0 14px;border-radius:0}
+#trackList button small{margin-left:auto;color:var(--quiet);font-size:11px;white-space:nowrap}
+#trackList button.active{box-shadow:inset 2px 0 var(--accent)}
+#trackList button.grouped:not(.active){background:#59dfcc0c;color:#b5e8e3;box-shadow:inset 2px 0 #439892}
+#trackMix form{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+#trackMix header{gap:10px}
+#trackMix :is(#mixCount,small,.mix-head){font-size:12px;color:var(--quiet)}
+#trackMix #mixSearch{width:100%;background:var(--input);padding:8px 10px;font:inherit;border:1px solid var(--edge);border-radius:5px;color:inherit}
+#trackMix :is(.mix-head,label){display:grid;grid-template-columns:18px minmax(0,1fr) 40px 68px;align-items:center;gap:8px;padding:0 8px}
+#trackMix :is(.mix-head,label) :last-child{text-align:right;overflow-wrap:anywhere}
+#trackMix input[type=checkbox]{accent-color:var(--accent);margin:0;width:14px;height:14px}
+#mixList{max-height:42dvh;overflow:auto;scrollbar-width:thin;border-block:1px solid var(--edge);font-size:13px}
+#mixList label{min-height:36px;cursor:pointer}
+#mixList label:hover{background:#ffffff08}
+#mixList label:has(:checked){color:var(--accent);background:#59dfcc0a}
+#mixList.empty:after{content:'未找到轨道';display:block;text-align:center;padding:12px;color:var(--quiet)}
+#trackMix .mix-actions{gap:10px}
+#trackMix output{color:#ffb493;overflow-wrap:anywhere;font-size:12px}
+#trackMix .primary{flex:none;gap:6px}
+#ruler{overflow:hidden;min-height:0}
+:is(#motionDialog,.path-dialog) form,.actor-form{display:grid;gap:14px}
+#motionDialog label,.path-dialog label{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;color:var(--quiet)}
+:is(#motionDialog,.path-dialog) :is(input,select,textarea){border:1px solid var(--edge);min-width:0;color:var(--ink);border-radius:5px;padding:6px 10px;background:var(--input)}
+.path-dialog form{font-size:13px}
+.path-dialog :is(label,select){min-width:0}
+.path-dialog select{width:100%}
+.path-dialog label.point-source{grid-template-columns:1fr;gap:9px}
+.path-dialog .point-space button{white-space:nowrap;color:var(--accent)}
+.path-dialog .point-space select{flex:1}
+.path-dialog .path-actions{flex-wrap:wrap}
+.path-dialog textarea{font:13px/1.8 Consolas,monospace;resize:vertical}
+.path-dialog output:empty{display:none}
+.path-dialog output{color:#ffb493;overflow-wrap:anywhere}
+#motionDialog #deleteMotion{color:#f19a98}
+#keyScope{display:flex;align-items:center;justify-content:space-between;gap:4px;background:#e8b56813;color:#f3c482;padding:6px 14px;font-size:12px}
+#keyScope button{min-height:24px;font-size:12px;color:inherit}
+#movie{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:5px 9px;max-width:94%}
+#movieTrack{background:#222c38;min-height:28px;font-size:12px;max-width:min(28vw,210px);padding:0 5px}
+#movieTime{min-width:55px;width:min(25vw,290px);accent-color:var(--accent)}
+#movieStamp{width:6em;text-align:right;font-size:12px}
+.preview .stage:has(#movie:not([hidden])) :is(#pickHint,#triggerNote){bottom:72px}
+.preview .stage:has(#movie:not([hidden])) .survey{bottom:68px}
+@media(max-width:1100px) {
+  .preview .stage:has(#movie:not([hidden])) .viewMenu{bottom:72px}
+  .preview .stage:has(#movie:not([hidden])):has(.survey:not([hidden])) .viewMenu{bottom:188px}
+}
+#timelinePanel:has(#pathPanel) :is(.transport,#drawingArea){display:none}
+#pathPanel{padding:0 16px 9px;font-size:12px}
+.path-head,.path-form label{display:flex;align-items:center;gap:8px}
+.path-head{height:45px;color:var(--quiet);white-space:nowrap}
+.path-head output{overflow:hidden;text-overflow:ellipsis}
+.path-head>svg{color:var(--accent);flex:none}
+.path-head button{height:28px;min-height:28px;gap:6px;font:inherit}
+#pathPanel:has(.capturing) #resumePath,#pathPanel:not(:has(.capturing)) .key-tips{display:none}
+#pathPanel :is(.path-head,.path-form) :is(input,select){background:var(--input);min-width:0;padding:4px 8px;border:1px solid #364554;border-radius:5px;color:var(--ink);height:28px}
+#pathPanel #pathName{width:clamp(112px,16vw,218px);font-weight:500}
+#pathPanel #deletePath{color:#f19a98}
+.path-body{display:grid;grid-template-columns:minmax(330px,.85fr) 1.45fr;gap:20px;height:clamp(113px,15vh,184px)}
+.path-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;align-content:start;margin-top:6px;color:var(--quiet)}
+.path-form label{white-space:nowrap}
+.path-form input[type=number]{width:100%;font-variant-numeric:tabular-nums}
+.path-form label span{min-width:25px}
+#pathPanel .path-form input[type=checkbox]{accent-color:var(--accent);width:14px;margin:0}
+#pathPanel .point-editor{border-left:1px solid var(--edge);padding:0 0 0 20px}
+@media(max-width:960px) {
+  #timelinePanel .track-create button{padding:0 3px;gap:3px}
+  #pathPanel{padding:0 9px 8px}
+  .path-body{gap:9px}
+  #pathPanel .point-editor{padding-left:9px}
+}
+@media(max-width:880px) {
+  #timelinePanel{--track-width:182px}
+  #timelinePanel .transport{flex-wrap:wrap;padding:5px}
+  #timelinePanel .transport-main{flex:auto;order:3;width:100%;margin-top:4px}
+  #timelinePanel #hideTimeline{margin-left:auto}
+  #timelinePanel .track-create button{padding:0 8px}
+  .path-head .key-tips,.path-head button span{display:none}
+  #timelinePanel .track-create{width:auto}
+}
+@media(max-width:710px) {
+  .path-body{grid-template-columns:minmax(0,1fr);height:auto}
+  #pathPanel .point-editor{height:clamp(84px,15vh,170px);border-left:0;padding-left:0}
+  .path-form{margin-top:0;column-gap:8px}
+  .path-form label{gap:5px}
+  .path-head{gap:3px}
+  .path-head button{padding:0 6px}
+  #pathPanel #pathName{flex-shrink:1;min-width:50px}
+}
+@media(max-width:615px) {
+  .path-head>svg{display:none}
+  .path-head output{min-width:26px}
+  .path-head #finishPath{padding-inline:9px}
+  #timelinePanel{--track-width:124px}
+  .track-header{padding:0 4px}
+  .track-header #editKeys svg{display:none}
+  #trackList button{padding:0 5px}
+  #trackList small,#timelinePanel #motionTitle{display:none}
+  #timelinePanel .transport-main{gap:0}
+  #timelinePanel .transport-main button{padding:0 4px}
+  #timelinePanel .clock{margin:0 2px}
+  #timelinePanel .clock input{width:55px}
+  .foot #count{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #movie{padding:5px 4px}
+  #movie button{padding:0 4px}
+  #movieStamp{width:4.5em;flex:none}
+}
+@media(max-width:450px) {
+  #timelinePanel .track-create{padding:0 2px}
+  #timelinePanel .track-create button{padding:0 6px}
+  #timelinePanel .transport-main{padding:0}
+  #timelinePanel #mixTracks{font-size:0;gap:0}
+  #timelinePanel .transport-main .line{margin:0 2px}
+  #movie button{min-width:25px;padding:0 3px}
+  #movieTime{min-width:44px;flex:1}
+  #movieTrack{min-width:45px;max-width:24vw}
+  #movieStamp{width:4.2em}
+  #pathPanel .path-head{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,auto);grid-template-rows:27px 17px;height:52px;gap:0 2px;padding-top:4px}
+  #pathPanel #pathName{width:100%;height:24px}
+  .path-head .spacer{display:none}
+  .path-head button{grid-row:1/3}
+  .path-head output{grid-row:2;grid-column:1;font-size:10px}
+}
+@media(max-width:350px) {
+  #timelinePanel #markKey{font-size:0;gap:0}
+}

@@ -1,0 +1,16 @@
+#assetPlacement{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:min(452px,calc(100% - 18px));padding:10px;box-shadow:0 4px 16px #06152144}
+#assetPlacement .place-info{padding:0 5px 8px;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--quiet)}
+#assetPlacement b{max-width:185px;font-weight:500;color:var(--ink)}
+#dropCount{color:var(--accent);margin-left:auto}
+#dropPoint{font-variant-numeric:tabular-nums}
+#assetPlacement .place-settings{flex-wrap:wrap;gap:5px}
+#assetPlacement :is(select,input,label,button){font-size:12px}
+#assetPlacement :is(select,input){height:30px;min-height:30px;border-radius:5px;padding:0 6px;border:1px solid #42505b;background:#1b252f}
+#assetPlacement input{width:72px}
+#assetPlacement #dropFinish{color:var(--accent);gap:5px;margin-left:auto}
+#assetPlacement #dropRepeat{gap:5px}
+.asset .inline .target-place{padding:0 4px;min-height:28px;color:#b1c6d5}
+.asset .inline .target-place:hover{color:var(--accent)}
+.asset .inline:has(.target-place){flex-wrap:wrap}
+@media(max-width:1100px){#assetPlacement{bottom:55px}}
+@media(max-width:650px){#assetPlacement{padding:7px}#assetPlacement .place-settings{gap:2px}#assetPlacement .place-info{padding:0 3px 5px}}

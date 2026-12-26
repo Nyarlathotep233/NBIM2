@@ -1,0 +1,38 @@
+.tools #foldTools{width:21px;color:var(--quiet)}
+.tools.folded>:not(#foldTools){display:none}
+.bench .tools.folded{padding:1px 3px;top:9px;border-radius:10px}
+.tools.folded #foldTools{width:36px;height:24px;min-height:24px;color:var(--ink)}
+.tools.folded #foldTools svg{transform:rotate(180deg)}
+.bench .view-exits{margin-top:10px;padding-top:7px;border-top:1px solid #ffffff20}
+#angles .view-exits button{width:auto;gap:6px;white-space:nowrap}
+.bench #shortcuts{padding:0;width:min(730px,calc(100vw - 28px));max-width:none;max-height:88dvh;overflow:hidden;
+  background:var(--panel);color:var(--ink);border:1px solid #3a4651;box-shadow:0 14px 80px #0a0f17bb;border-radius:13px}
+#shortcuts[open]{display:flex;flex-direction:column}
+#shortcuts::backdrop{background:#080f19a6}
+#shortcuts header{gap:10px;font-size:16px;padding:14px 14px 14px 24px;border-bottom:1px solid var(--edge)}
+#shortcuts header>svg{color:var(--accent)}
+.help-content{padding:2px 24px 22px;overflow:auto}
+.help-content p{font-size:13px;line-height:1.6;color:#becbd6;margin:14px 0 0}
+.key-groups{display:grid;grid-template-columns:1fr 1fr;column-gap:38px}
+.key-groups section{padding-top:15px;min-width:0}
+.key-groups h3{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--accent)}
+.key-groups section>div{display:flex;align-items:center;font-size:13px;min-height:31px;line-height:1.55;gap:4px}
+.key-groups kbd{font:500 12px/19px system-ui,sans-serif;border:1px solid #3e4957;border-bottom-width:2px;
+  border-radius:5px;background:#242d37;padding:0 6px;min-width:22px;text-align:center;color:#e5ebf3;white-space:nowrap}
+@media(max-width:710px){
+  .key-groups{grid-template-columns:1fr}
+  .bench #shortcuts{width:min(440px,calc(100vw - 24px))}
+  #shortcuts header{padding:10px 12px}
+  .help-content{padding:0 12px 18px}
+}
+@media(max-width:411px),(min-width:881px) and (max-width:900px) {
+  .tools button{width:29px}
+  .bench .tools .line{margin:0 2px}
+}
+@media(max-width:370px) {
+  .bench .tools{gap:0;padding-inline:3px}
+  .tools button{width:27px}
+  .tools #foldTools{width:19px}
+  .key-groups section>div,.key-groups kbd{font-size:12px}
+  .key-groups kbd{padding:0 4px}
+}

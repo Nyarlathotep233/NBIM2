@@ -1,0 +1,70 @@
+#comparison{width:min(1130px,95vw);height:min(752px,91vh);max-height:94vh;overflow:hidden;padding:0;box-shadow:0 24px 85px #05080c85}
+#comparison[open],#diffResults,.diff-index,.diff-data{display:flex;flex-direction:column;min-height:0}
+#comparison .diff-head{padding:14px 16px 14px 21px;border-bottom:1px solid var(--edge);gap:16px;flex-wrap:wrap}
+#comparison h3{font-size:15px}
+.diff-head h3 svg{color:var(--accent)}
+#comparison select{padding:0 8px;background-color:var(--raised);font-size:12px;text-overflow:ellipsis;min-width:0;border-color:#384350}
+#comparison .diff-pair{gap:4px;min-width:0;flex:1}
+.diff-pair select{width:clamp(130px,19vw,224px)}
+#diffProject,#diffCount,.diff-empty,#diffStatus{font-size:12px;color:var(--quiet)}
+#diffStatus,.diff-empty{text-align:center;padding:28px;overflow-wrap:anywhere}
+#comparison #diffStatus:not([hidden]):has(+ #diffResults:not([hidden])){padding:7px 12px;color:#ffbeb5;background:#432e31}
+#diffResults,.diff-panels,#diffList,#diffTable{flex:1;min-height:0}
+#comparison .diff-tabs{gap:6px;padding:9px 16px;border-bottom:1px solid var(--edge);overflow:auto}
+.diff-tabs button{white-space:nowrap}
+.diff-tabs button b{font-size:12px;font-weight:500;background:#0e141c80;padding:0 6px;border-radius:4px}
+#comparison .diff-tabs button.active{color:var(--accent);background:#1e3c3e}
+#comparison #diffMeshes{padding:0 10px}
+#diffVerified{color:var(--accent);white-space:nowrap;padding:0 10px;font-size:12px}
+#diffMeshes[aria-busy=true] svg{animation:working 2s linear infinite}
+.diff-panels{display:grid;grid-template-columns:clamp(254px,27vw,322px) minmax(0,1fr)}
+.diff-index{border-right:1px solid var(--edge);background:#161c23;min-width:0}
+#comparison .search{margin:14px 14px 10px}
+#diffFilter{margin:0 14px 10px}
+#diffList,#diffTable{overflow:auto;overscroll-behavior:contain}
+#diffList{padding:0 8px}
+#diffList:focus-visible{outline:1px solid #57dfc57d;outline-offset:-1px}
+#diffList [role=option]{padding:9px 10px;border-radius:6px;cursor:pointer}
+#diffList [role=option]:hover{background:#232c36}
+#diffList [role=option][aria-selected=true]{background:#1d393c;color:#77eed9}
+#diffList [role=option]>span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#diffList [role=option]>div{color:var(--quiet);font-size:12px;margin-top:4px;justify-content:space-between;overflow-wrap:anywhere}
+#diffList [role=option] small{background:#2c343e;color:#c3cedb;font-size:11px;border-radius:4px;white-space:nowrap;padding:0 6px}
+#diffList [role=option][aria-selected=true] small{background:#285252;color:#ace9df}
+.diff-paging{justify-content:center;padding:5px 8px;border-top:1px solid var(--edge);min-height:40px}
+.diff-heading{padding:14px 20px;min-height:73px;justify-content:space-between}
+.diff-heading label{color:var(--quiet);font-size:12px;white-space:nowrap;cursor:pointer}
+#diffChanged{margin:0;accent-color:var(--accent)}
+#diffTitle,#diffTable{user-select:text}
+#diffTitle{min-width:0;overflow:auto;max-height:13vh;overflow-wrap:anywhere}
+#diffTitle strong{display:block;font-size:14px}
+#diffTitle code{display:block;font:12px/1.5 Consolas,monospace;color:var(--quiet);margin-top:3px}
+#diffTable{border-top:1px solid var(--edge)}
+#diffTable table{width:100%;border-spacing:0;table-layout:fixed;font-size:12px}
+#diffTable :is(td,th){text-align:left;font-weight:400;padding:8px 13px;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #2a313b}
+#diffTable tr>:first-child{width:30%;padding-left:20px;color:#adbac9}
+#diffTable thead th{background:#222b35;position:sticky;top:0;font-weight:600;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#diffTable th[colspan]{color:#cbd9e7;background:#202630;font-weight:600;padding-block:6px}
+#diffTable td{white-space:pre-wrap;border-left:1px solid #2a313b}
+#diffTable tr[data-delta=true] td:nth-child(2){background:#cc8a4112;color:#efc394}
+#diffTable tr[data-delta=true] td:last-child{background:#42d5bb0e;color:#8de4d8}
+#diffTable .absent{color:#798593}
+@media(max-width:900px){
+  #diffProject{display:none}
+  #comparison .diff-head{gap:8px;padding:10px 12px}
+  #comparison .diff-tabs{gap:3px;padding:8px}
+  #comparison .diff-tabs button{font-size:12px;padding:0 6px;gap:4px}
+  #diffTable :is(th,td),#diffTable tr>:first-child{padding:7px 8px}
+  .diff-heading{padding:9px 12px;min-height:60px}
+}
+@media(max-width:650px){
+  #comparison .diff-head{gap:5px}
+  #comparison .diff-pair{order:3;flex-basis:100%}
+  .diff-pair select{flex:1}
+  .diff-panels{grid-template-columns:1fr;grid-template-rows:36% minmax(0,1fr)}
+  .diff-index{display:grid;grid-template-columns:minmax(0,1fr) 42%;grid-template-rows:auto minmax(0,1fr) auto;border-bottom:1px solid var(--edge)}
+  #comparison .search,#diffFilter{margin:6px}
+  #diffList,.diff-paging{grid-column:1/-1}
+  .diff-paging{min-height:24px;padding:0}
+  #comparison h3{font-size:14px}
+}

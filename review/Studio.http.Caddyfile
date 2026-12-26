@@ -1,0 +1,13 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+http://{$NBIM2_PUBLIC_HOST}:{$STUDIO_PORT}, http://localhost:{$STUDIO_PORT}, http://127.0.0.1:{$STUDIO_PORT} {
+	bind 127.0.0.1 {$STUDIO_BIND}
+	# Browsers reject COOP on non-loopback HTTP origins. Keep it on localhost and HTTPS.
+	@lan host {$NBIM2_PUBLIC_HOST}
+	header @lan -Cross-Origin-Opener-Policy
+	import Studio.routes
+}

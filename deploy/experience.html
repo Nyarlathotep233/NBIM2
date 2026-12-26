@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公共体验广场 · NBIM2</title>
+<link rel="icon" href="data:,">
+<script src="/experience/access.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10161e;color:#e9eff6;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;display:grid;min-height:100svh;place-items:center;padding:20px;color-scheme:dark}
+main{background:#1b222c;width:min(100%,392px);border:1px solid #354250;padding:clamp(22px,6vw,34px);border-radius:16px;box-shadow:0 20px 80px #0003}
+header{font-size:17px;font-weight:700;display:flex;align-items:center}header svg{margin-right:8px}header span,a{color:#66e6cc}
+h1{font-size:24px;margin:32px 0 6px}p{color:#a9b7c8;font-size:14px;margin:0 0 24px}
+input,button{font:inherit;width:100%;height:44px;border-radius:7px;padding:0 12px;outline-color:#66e6cc}
+input{margin:7px 0 13px;background:#111720;border:1px solid #445364}button{cursor:pointer;background:#62dfc6;color:#052623;font-weight:600;border:0}button:hover{background:#86ecd7}
+a{text-align:center;display:block;font-size:14px;text-decoration:none;margin-top:23px}a:hover{text-decoration:underline}
+output{display:block;color:#fca88d;font-size:14px;margin:12px 0 0}output:empty{display:none}
+</style></head>
+<body><main>
+<header><svg width="24" height="26" viewBox="0 0 24 26" fill="#62dfc6"><path d="M1 6 12 0 23 6 12 12zM1 9 11 15V26L1 20zM23 9 13 15V26L23 20z"/></svg>NBIM<span>2</span></header>
+<h1>公共体验广场</h1>
+<p>持有体验链接或口令的访客可以共同编辑。请勿上传私有模型或敏感信息。</p>
+<form method="post" action="/experience/" hidden>
+<input type="hidden" name="csrfmiddlewaretoken" value="CSRF_VALUE">
+<label for="key">体验口令</label><input name="key" id="key" type="password" autocomplete="off">
+<button>进入广场</button>
+</form>
+<output role="status">正在打开广场…</output>
+<a href="/login/">团队登录 →</a>
+</main></body></html>
